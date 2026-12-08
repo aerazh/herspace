@@ -86,7 +86,7 @@ function TasksSection({ tasks, onAddTask, onToggleComplete, onDeleteTask }) {
                 >
                   <span>{cat}</span>
                   <span className="w-4 h-4 rounded-full bg-[#A9686E] text-white text-[9px] flex items-center justify-center">
-                    >
+                    {'>'}
                   </span>
                 </button>
               );

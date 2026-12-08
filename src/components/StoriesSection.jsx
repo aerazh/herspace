@@ -73,7 +73,7 @@ function StoriesSection({ stories, onToggleBookmark, onToggleLike, onPublishStor
           onClick={() => setSubView('feed')}
           className="w-7 h-7 rounded-full bg-[#B46A72] text-white text-xs flex items-center justify-center mb-2 cursor-pointer"
         >
-          <
+          {'<'}
         </button>
 
         <div className="bg-[#F2E2E4] rounded-[28px] p-4 shadow-sm">
@@ -112,7 +112,7 @@ function StoriesSection({ stories, onToggleBookmark, onToggleLike, onPublishStor
           onClick={() => setSubView('feed')}
           className="w-7 h-7 rounded-full bg-[#B46A72] text-white text-xs flex items-center justify-center mb-2 cursor-pointer"
         >
-          <
+          {'<'}
         </button>
 
         <div className="bg-[#F2E2E4] rounded-[28px] p-4 shadow-sm min-h-[480px]">
@@ -152,7 +152,7 @@ function StoriesSection({ stories, onToggleBookmark, onToggleLike, onPublishStor
           onClick={() => setSubView('feed')}
           className="w-7 h-7 rounded-full bg-[#B46A72] text-white text-xs flex items-center justify-center mb-2 cursor-pointer"
         >
-          <
+          {'<'}
         </button>
 
         <form onSubmit={handleCreateStory} className="bg-[#F2E2E4] rounded-[28px] p-4 shadow-sm">

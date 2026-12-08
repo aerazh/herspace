@@ -210,7 +210,7 @@ function App() {
                 onClick={() => setActiveTab('tasks')}
                 className="px-4 py-2 rounded-full bg-[#B46A72] text-white font-title text-[9px] tracking-[2px] cursor-pointer"
               >
-                VIEW MY TASKS >
+                VIEW MY TASKS {'>'}
               </button>
             </div>
 
