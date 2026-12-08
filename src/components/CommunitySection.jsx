@@ -49,7 +49,6 @@ function CommunitySection({ discussions, onAddDiscussion, onToggleLikePost, onAd
 
   return (
     <div className="comm-container px-4">
-      {/* SEARCH DISCUSSIONS PILL */}
       <div className="bg-white rounded-full px-3 py-2 mb-3 shadow-sm">
         <input
           type="text"
@@ -61,7 +60,6 @@ function CommunitySection({ discussions, onAddDiscussion, onToggleLikePost, onAd
         />
       </div>
 
-      {/* ASK COMMUNITY BOX */}
       <div className="pink-shadow-box p-3 mb-3">
         <div className="flex items-center gap-3">
           <i className="bi bi-flower1 shrink-0" style={{ fontSize: '2.1rem', color: '#B46A72' }} />
@@ -109,7 +107,6 @@ function CommunitySection({ discussions, onAddDiscussion, onToggleLikePost, onAd
         )}
       </div>
 
-      {/* DISCUSSION FEED */}
       {filteredPosts.map((post) => (
         <div key={post.id} className="pink-shadow-box p-3 mb-3">
           <div className="flex justify-between items-start mb-2">
@@ -159,7 +156,6 @@ function CommunitySection({ discussions, onAddDiscussion, onToggleLikePost, onAd
         </div>
       ))}
 
-      {/* REPLIES & COMMENTS MODAL */}
       {activePost && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div

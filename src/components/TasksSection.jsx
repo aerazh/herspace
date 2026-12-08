@@ -49,9 +49,7 @@ function TasksSection({ tasks, onAddTask, onToggleTask }) {
 
   return (
     <div className="my-container px-4">
-      {/* TOP 2-COLUMN GRID: 7 cols Category Box / 5 cols Reminders & Deadlines */}
       <div className="grid grid-cols-12 gap-3 mb-5 items-start">
-        {/* LEFT 7 COLS: ADD TASK + 6 SAGE PILL BUTTONS */}
         <div className="col-span-7">
           <div className="category-box">
             <div className="bg-white py-2 px-3 flex justify-center items-center gap-2">
@@ -101,7 +99,6 @@ function TasksSection({ tasks, onAddTask, onToggleTask }) {
           </div>
         </div>
 
-        {/* RIGHT 5 COLS: REMINDERS + DEADLINES */}
         <div className="col-span-5 flex flex-col gap-3">
           <div className="side-white-card p-3">
             <div
@@ -170,7 +167,6 @@ function TasksSection({ tasks, onAddTask, onToggleTask }) {
         </div>
       </div>
 
-      {/* SLATE BLUE TO DO BOARD */}
       <div className="todo-board">
         <div className="bg-white py-2 text-center flex justify-center items-center gap-2">
           <i className="bi bi-journal-heart" style={{ fontSize: '1.3rem', color: '#A9686E' }} />
@@ -234,7 +230,6 @@ function TasksSection({ tasks, onAddTask, onToggleTask }) {
         </div>
       </div>
 
-      {/* ADD NEW TASK MODAL */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
@@ -301,7 +296,6 @@ function TasksSection({ tasks, onAddTask, onToggleTask }) {
         </div>
       )}
 
-      {/* CATEGORY TASKS DETAIL MODAL (replaces school-tasks.html, work-tasks.html, etc.) */}
       {activeCategoryModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div

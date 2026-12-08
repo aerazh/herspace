@@ -47,11 +47,9 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
 
   return (
     <div className="stories-wrapper px-4">
-      {/* MAIN DASHBOARD PANEL (stories.html) */}
       {screen === 'dashboard' && (
         <div className="stories-panel shadow-sm flex flex-col justify-between">
           <div>
-            {/* SEARCH BAR */}
             <div className="bg-white rounded-full px-3 py-2 flex items-center mb-3 shadow-sm">
               <span
                 className="rounded-full flex items-center justify-center mr-2 shrink-0"
@@ -74,7 +72,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
               />
             </div>
 
-            {/* CATEGORY PILLS */}
             <div
               className="flex justify-between gap-1 pb-3 mb-3"
               style={{ borderBottom: '1.5px solid #F7C8D3' }}
@@ -93,7 +90,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
               ))}
             </div>
 
-            {/* TRENDING STORIES HEADER */}
             <div
               className="font-title mb-3"
               style={{ fontSize: '10.5px', letterSpacing: '3px', color: '#B46A72' }}
@@ -101,7 +97,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
               TRENDING STORIES
             </div>
 
-            {/* NUMBERED TRENDING STORIES LIST */}
             {filteredStories.map((story, idx) => (
               <div
                 key={story.id}
@@ -182,7 +177,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
             ))}
           </div>
 
-          {/* 3 BOTTOM CIRCLE BUTTONS (Following, Library, Write) */}
           <div className="flex justify-around items-center pt-2">
             <button
               type="button"
@@ -212,7 +206,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
         </div>
       )}
 
-      {/* ARTICLE READER VIEW (#screen-reader from stories.html) */}
       {screen === 'reader' && selectedStory && (
         <div>
           <div className="mb-2">
@@ -277,7 +270,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
         </div>
       )}
 
-      {/* FOLLOWING AUTHORS VIEW */}
       {screen === 'following' && (
         <div className="stories-panel shadow-sm space-y-3">
           <div className="flex items-center justify-between">
@@ -315,7 +307,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
         </div>
       )}
 
-      {/* LIBRARY (SAVED STORIES) VIEW */}
       {screen === 'library' && (
         <div className="stories-panel shadow-sm space-y-3">
           <div className="flex items-center justify-between">
@@ -357,7 +348,6 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
         </div>
       )}
 
-      {/* WRITE A STORY VIEW */}
       {screen === 'write' && (
         <form onSubmit={handlePublish} className="stories-panel shadow-sm space-y-3">
           <div className="flex items-center justify-between">

@@ -10,9 +10,7 @@ function Header({ setActiveTab, unreadCount = 2 }) {
 
   return (
     <>
-      {/* TOP BAR matching home.html */}
       <div className="max-w-[500px] mx-auto px-4 pt-3 mb-3 flex justify-between items-center">
-        {/* Left Flower Menu Trigger */}
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
@@ -22,7 +20,6 @@ function Header({ setActiveTab, unreadCount = 2 }) {
           <i className="bi bi-flower1" style={{ fontSize: '2rem', color: '#B46A72' }} />
         </button>
 
-        {/* Center Logo + Wordmark + Tagline */}
         <button
           type="button"
           onClick={() => setActiveTab('home')}
@@ -33,7 +30,6 @@ function Header({ setActiveTab, unreadCount = 2 }) {
           <div className="brand-tagline">for every woman you are becoming</div>
         </button>
 
-        {/* Right Envelope + H Avatar */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -68,7 +64,6 @@ function Header({ setActiveTab, unreadCount = 2 }) {
         </div>
       </div>
 
-      {/* LEFT OFFCANVAS DRAWER matching home.html */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-start">
           <div

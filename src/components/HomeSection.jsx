@@ -8,7 +8,6 @@ function HomeSection({ tasks, setActiveTab }) {
 
   return (
     <div className="home-wrapper px-4">
-      {/* GREETING PILL */}
       <div
         className="rounded-full text-center py-2.5 px-4 mb-3 shadow-sm"
         style={{ backgroundColor: '#B46A72' }}
@@ -19,7 +18,6 @@ function HomeSection({ tasks, setActiveTab }) {
         </div>
       </div>
 
-      {/* WEEKLY PROGRESS SAGE PILL */}
       <div
         className="p-3 mb-3 shadow-sm flex items-center justify-between gap-3 rounded-full"
         style={{ backgroundColor: '#A8B58A' }}
@@ -58,7 +56,6 @@ function HomeSection({ tasks, setActiveTab }) {
         </div>
       </div>
 
-      {/* NEXT CLASS BLUSH PILL */}
       <button
         type="button"
         onClick={() => setActiveTab('week')}
@@ -122,7 +119,6 @@ function HomeSection({ tasks, setActiveTab }) {
         </div>
       </button>
 
-      {/* 3 QUICK ACTION PILLS */}
       <div className="grid grid-cols-3 gap-2 mb-4">
         <button
           type="button"
@@ -193,10 +189,8 @@ function HomeSection({ tasks, setActiveTab }) {
         </button>
       </div>
 
-      {/* LAYERED BIG BENTO CARD */}
       <div className="big-bento-card ml-5">
         <div className="grid grid-cols-2 gap-4">
-          {/* QUADRANT 1: this Week */}
           <div>
             <div className="flex items-center gap-1 mb-2">
               <i className="bi bi-calendar-heart" style={{ fontSize: '1.3rem', color: '#B46A72' }} />
@@ -249,7 +243,6 @@ function HomeSection({ tasks, setActiveTab }) {
             </div>
           </div>
 
-          {/* QUADRANT 2: Community Spotlight */}
           <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-1 mb-2">
@@ -296,7 +289,6 @@ function HomeSection({ tasks, setActiveTab }) {
             </div>
           </div>
 
-          {/* QUADRANT 3: Today's Priorities */}
           <div>
             <div className="flex items-center gap-1 mb-2">
               <i className="bi bi-clipboard-check" style={{ fontSize: '1.3rem', color: '#B46A72' }} />
@@ -326,7 +318,6 @@ function HomeSection({ tasks, setActiveTab }) {
             </div>
           </div>
 
-          {/* QUADRANT 4: Recommended Story */}
           <div className="flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-1 mb-2">
