@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Daydream';
+  src: url('/daydream/daydream FREE.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TAN Whistling';
+  src: url('/TAN-Whistling/TAN-Whistling/TANWHISTLING-Regular.ttf') format('truetype');
+}
+
+body {
+  background-color: #FAF4EC;
+  font-family: 'Montserrat', sans-serif;
+  color: #222222;
+}
+
+.font-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.font-script {
+  font-family: 'Daydream', 'TAN Whistling', cursive;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
