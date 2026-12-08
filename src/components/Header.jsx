@@ -1,128 +1,153 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 
-function Header({ activeTab, setActiveTab }) {
-  // useState #1: Toggle state for the sliding Offcanvas side menu
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+function Header({ activeTab, setActiveTab, unreadCount = 2 }) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
-  function handleOpenMenu() {
-    setIsMenuOpen(true);
-  }
-
-  function handleCloseMenu() {
-    setIsMenuOpen(false);
-  }
-
-  function handleMenuLinkClick(tabName) {
-    setActiveTab(tabName);
-    setIsMenuOpen(false);
-  }
+  const handleNavigate = (tab) => {
+    setActiveTab(tab);
+    setDrawerOpen(false);
+  };
 
   return (
-    <div>
-      {/* Top App Header Bar */}
-      <div className="flex justify-between items-center mb-3 pt-3">
-        {/* Flower Menu Button */}
+    <div className="w-full">
+      <header className="sticky top-0 z-40 bg-[#F5EFE4]/95 backdrop-blur-xs px-4 py-3 flex items-center justify-between border-b border-[#B46A72]/20">
         <button
           type="button"
-          onClick={handleOpenMenu}
-          className="text-[#B46A72] text-3xl cursor-pointer hover:opacity-80"
-          title="Open Menu"
+          onClick={() => setActiveTab('home')}
+          className="brand-wordmark text-xl sm:text-2xl bg-transparent border-0 p-0 cursor-pointer"
         >
-          ✿
+          HERSPACE
         </button>
 
-        {/* Center Logo & Tagline */}
-        <div className="text-center">
-          <img
-            src="/logo.png"
-            alt="HERSPACE Logo"
-            className="w-10 h-10 mx-auto object-contain"
-          />
-          <div className="font-title text-xs tracking-[3px] text-[#923C45] mt-1">
-            HERSPACE
-          </div>
-          <div className="font-script text-xs text-[#8E9B72]">
-            for every woman you are becoming
-          </div>
-        </div>
-
-        {/* Right Notification Envelope + Profile Avatar */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={() => setActiveTab('stories')}
-            className="relative text-[#B46A72] text-xl cursor-pointer"
+            onClick={() => setActiveTab('notifications')}
             title="Notifications"
+            className="relative p-1.5 text-[#923C45] hover:opacity-80 bg-transparent border-0 cursor-pointer"
           >
-            ✉
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#923C45] border border-white"></span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              className="w-6 h-6"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="3" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            {unreadCount > 0 && (
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#923C45]" />
+            )}
           </button>
 
           <button
             type="button"
-            onClick={() => setActiveTab('home')}
-            className="w-9 h-9 rounded-full bg-[#F7C8D3] border-2 border-[#B46A72] text-[#923C45] font-bold flex items-center justify-center text-sm cursor-pointer"
+            onClick={() => setActiveTab('profile')}
+            title="Profile"
+            className="w-8 h-8 rounded-full bg-[#B46A72] text-white font-title text-sm flex items-center justify-center border-0 cursor-pointer hover:bg-[#923C45] transition-colors"
           >
             H
           </button>
-        </div>
-      </div>
 
-      {/* Sliding Offcanvas Drawer (Conditional Rendering with useState) */}
-      {isMenuOpen === true ? (
-        <div className="fixed inset-0 z-50 flex">
-          {/* Drawer Panel */}
-          <div className="w-72 bg-[#FAF4EC] h-full p-5 flex flex-col justify-between border-r-2 border-[#F7C8D3] shadow-xl">
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            title="Menu"
+            className="p-1 text-[#4A2529] bg-transparent border-0 cursor-pointer hover:text-[#923C45]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="w-6 h-6"
+            >
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      {drawerOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end">
+          <div
+            onClick={() => setDrawerOpen(false)}
+            className="fixed inset-0 bg-[#4A2529]/30"
+          />
+
+          <aside className="relative z-10 w-64 bg-[#F5EFE4] h-full p-6 border-l-2 border-[#B46A72] flex flex-col justify-between">
             <div>
-              <div className="flex justify-between items-center pb-3 mb-4 border-b border-[#F7C8D3]">
-                <div className="flex items-center gap-2 font-title text-sm tracking-[3px] text-[#923C45]">
-                  <img src="/logo.png" alt="Logo" className="w-7 h-7" />
-                  <span>MENU</span>
-                </div>
+              <div className="flex items-center justify-between pb-4 border-b border-[#B46A72]/20">
+                <span className="font-title tracking-[2px] text-sm text-[#923C45]">MENU</span>
                 <button
                   type="button"
-                  onClick={handleCloseMenu}
-                  className="text-[#923C45] font-bold text-lg cursor-pointer"
+                  onClick={() => setDrawerOpen(false)}
+                  className="text-lg text-[#4A2529] bg-transparent border-0 cursor-pointer"
                 >
                   ✕
                 </button>
               </div>
 
-              <ul className="flex flex-col gap-3">
-                <li>
+              <ul className="mt-5 space-y-3 font-title text-xs tracking-[2px] text-[#4A2529] list-none pl-0">
+                {[
+                  { id: 'home', label: 'HOME' },
+                  { id: 'week', label: 'WEEKLY SCHEDULE' },
+                  { id: 'tasks', label: 'TASKS' },
+                  { id: 'stories', label: 'STORIES' },
+                  { id: 'community', label: 'COMMUNITY' },
+                ].map((link) => (
+                  <li key={link.id}>
+                    <button
+                      type="button"
+                      onClick={() => handleNavigate(link.id)}
+                      className={`bg-transparent border-0 p-0 cursor-pointer hover:text-[#923C45] ${
+                        activeTab === link.id ? 'text-[#923C45] underline' : ''
+                      }`}
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+
+                <li className="pt-3 border-t border-[#B46A72]/20">
                   <button
                     type="button"
-                    onClick={() => handleMenuLinkClick('home')}
-                    className="font-title text-xs tracking-[2px] text-[#923C45] hover:underline cursor-pointer"
+                    onClick={() => handleNavigate('profile')}
+                    className="bg-transparent border-0 p-0 cursor-pointer hover:text-[#923C45]"
                   >
-                    HOME DASHBOARD
+                    PROFILE
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => handleMenuLinkClick('tasks')}
-                    className="font-title text-xs tracking-[2px] text-[#923C45] hover:underline cursor-pointer"
+                    onClick={() => handleNavigate('stories')}
+                    className="bg-transparent border-0 p-0 cursor-pointer hover:text-[#923C45]"
                   >
-                    MY TASKS & DEADLINES
+                    SAVED STORIES
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => handleMenuLinkClick('stories')}
-                    className="font-title text-xs tracking-[2px] text-[#923C45] hover:underline cursor-pointer"
+                    onClick={() => handleNavigate('community')}
+                    className="bg-transparent border-0 p-0 cursor-pointer hover:text-[#923C45]"
                   >
-                    SAVED STORIES LIBRARY
+                    SAVED DISCUSSIONS
                   </button>
                 </li>
                 <li>
                   <button
                     type="button"
-                    onClick={() => handleMenuLinkClick('community')}
-                    className="font-title text-xs tracking-[2px] text-[#923C45] hover:underline cursor-pointer"
+                    onClick={() => handleNavigate('settings')}
+                    className="bg-transparent border-0 p-0 cursor-pointer hover:text-[#923C45]"
                   >
-                    COMMUNITY DISCUSSIONS
+                    SETTINGS
                   </button>
                 </li>
               </ul>
@@ -130,20 +155,14 @@ function Header({ activeTab, setActiveTab }) {
 
             <button
               type="button"
-              onClick={handleCloseMenu}
-              className="w-full py-2.5 rounded-full bg-[#F7C8D3] text-[#923C45] font-title text-xs tracking-[2px] cursor-pointer"
+              onClick={() => handleNavigate('home')}
+              className="btn-hs-outline w-full rounded-full cursor-pointer text-center"
             >
-              CLOSE MENU
+              LOG OUT
             </button>
-          </div>
-
-          {/* Dark Backdrop Click to Close */}
-          <div
-            onClick={handleCloseMenu}
-            className="flex-1 bg-black/30"
-          ></div>
+          </aside>
         </div>
-      ) : null}
+      )}
     </div>
   );
 }

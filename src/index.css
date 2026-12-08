@@ -1,31 +1,146 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Daydream';
-  src: url('/daydream/daydream FREE.ttf') format('truetype');
+  font-family: 'TAN';
+  src: url('/TAN-Whistling/TAN-Whistling/TANWHISTLING-Regular.otf');
 }
 
 @font-face {
-  font-family: 'TAN Whistling';
-  src: url('/TAN-Whistling/TAN-Whistling/TANWHISTLING-Regular.ttf') format('truetype');
+  font-family: 'BeautifullyDelicious';
+  src: url('/beautifully-delicious-sans-bold-1795059654-0/BDSans-Bold.otf');
+}
+
+@font-face {
+  font-family: 'Amarego';
+  src: url('/amarego/Amarego_PERSONAL_USE_ONLY.otf');
+}
+
+@font-face {
+  font-family: 'Daydream';
+  src: url('/daydream/daydream FREE.ttf');
+}
+
+@font-face {
+  font-family: 'Hagrid';
+  src: url('/hagrid/Hagrid-Regular-trial.ttf');
 }
 
 body {
-  background-color: #FAF4EC;
-  font-family: 'Montserrat', sans-serif;
-  color: #222222;
+  background-color: #F5EFE4;
+  background-image: radial-gradient(rgba(180, 106, 114, 0.06) 1px, transparent 0);
+  background-size: 18px 18px;
+  color: #4A2529;
+  font-family: 'Hagrid', sans-serif;
+  margin: 0;
 }
 
-.font-title {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
+.font-tan { font-family: 'TAN', serif; }
+.font-title { font-family: 'BeautifullyDelicious', sans-serif; }
+.font-tagline { font-family: 'Amarego', serif; }
+.font-script { font-family: 'Daydream', cursive; }
+.font-body { font-family: 'Hagrid', sans-serif; }
+
+input, textarea, select, .form-control, .form-select, .auth-input {
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+.brand-wordmark {
+  font-family: 'BeautifullyDelicious', sans-serif;
+  color: #923C45;
+  letter-spacing: 8px;
   text-transform: uppercase;
 }
 
-.font-script {
-  font-family: 'Daydream', 'TAN Whistling', cursive;
+.brand-tagline {
+  font-family: 'Amarego', serif;
+  color: #A8B58A;
+  font-size: 16px;
+  line-height: 1.25;
 }
 
-.font-editorial {
-  font-family: 'Playfair Display', Georgia, serif;
+.auth-input {
+  background-color: white;
+  border: 2px solid #F7C8D3;
+  padding: 11px 20px;
+  color: #4A2529;
+  font-size: 14px;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: #B46A72;
+  box-shadow: 0 0 0 3px rgba(180, 106, 114, 0.2);
+}
+
+.auth-input::placeholder {
+  color: #B99A9E;
+}
+
+.btn-hs-primary {
+  font-family: 'BeautifullyDelicious', sans-serif;
+  background-color: #B46A72;
+  color: white;
+  border: none;
+  padding: 11px 30px;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.btn-hs-primary:hover {
+  background-color: #923C45;
+  color: white;
+}
+
+.btn-hs-outline {
+  font-family: 'BeautifullyDelicious', sans-serif;
+  color: #923C45;
+  border: 1.5px solid #B46A72;
+  background-color: transparent;
+  padding: 10px 30px;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+.btn-hs-outline:hover {
+  background-color: #FADCE3;
+  color: #923C45;
+}
+
+.bottom-nav {
+  background-color: #F5EFE4;
+  border-top: 1.5px solid rgba(180, 106, 114, 0.2);
+}
+
+.bottom-nav-inner {
+  max-width: 680px;
+}
+
+.nav-tab {
+  color: #B46A72;
+}
+
+.nav-tab img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.nav-tab.nav-tab-home img {
+  width: 38px;
+  height: 38px;
+}
+
+.nav-tab span {
+  font-family: 'BeautifullyDelicious', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.nav-tab:hover,
+.nav-tab.active {
+  color: #923C45;
+}
+
+.nav-tab.active span {
+  border-bottom: 2px solid #923C45;
 }

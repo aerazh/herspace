@@ -1,318 +1,320 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import StoryCard from './StoryCard';
 
-function StoriesSection({ stories, onToggleBookmark, onToggleLike, onPublishStory }) {
-  // Interactive States for Search, Category Filter, and Sub-Views
-  const [searchQuery, setSearchQuery] = useState('');
+const TOPICS = ['All', 'Mythology', 'Self-Growth', 'Student Life', 'Poetry'];
+
+function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory }) {
+  const [subView, setSubView] = useState('feed');
+  const [libraryTab, setLibraryTab] = useState('Current Reads');
   const [selectedTopic, setSelectedTopic] = useState('All');
-  const [subView, setSubView] = useState('feed'); // 'feed' | 'reader' | 'library' | 'write'
-  const [activeStory, setActiveStory] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [readingStory, setReadingStory] = useState(null);
 
-  // Controlled Form States for Writing a New Story
   const [newTitle, setNewTitle] = useState('');
-  const [newTopic, setNewTopic] = useState('Love');
+  const [newTopic, setNewTopic] = useState('Mythology');
   const [newBody, setNewBody] = useState('');
-  const [postAnonymously, setPostAnonymously] = useState(true);
-  const [writeError, setWriteError] = useState('');
+  const [postAnonymously, setPostAnonymously] = useState(false);
+  const [isPreviewing, setIsPreviewing] = useState(false);
 
-  const topics = ['All', 'Love', 'Relationship', 'Education', 'Work'];
-
-  // Filter stories by search input and selected topic pill
-  const visibleStories = stories.filter(function (story) {
-    const matchesTopic = selectedTopic === 'All' || story.category === selectedTopic;
+  const filteredStories = stories.filter((story) => {
+    const matchesTopic = selectedTopic === 'All' || story.topic === selectedTopic;
     const matchesSearch =
       story.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      story.author.toLowerCase().includes(searchQuery.toLowerCase());
+      story.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesTopic && matchesSearch;
   });
 
-  // Saved/Bookmarked stories for the Library sub-view
-  const savedStories = stories.filter(function (story) {
-    return story.bookmarked === true;
-  });
+  const savedStories = stories.filter((s) => s.saved);
 
-  function handleOpenStory(story) {
-    setActiveStory(story);
-    setSubView('reader');
-  }
+  const handlePublish = () => {
+    if (newTitle.trim() === '' || newBody.trim() === '') return;
 
-  function handleCreateStory(e) {
-    e.preventDefault();
-
-    if (newTitle.trim() === '' || newBody.trim() === '') {
-      setWriteError('Please fill in both the story title and your story content.');
-      return;
-    }
-
-    const createdStory = {
+    onPublishStory({
       id: Date.now(),
+      title: newTitle.trim(),
+      topic: newTopic,
       author: postAnonymously ? 'Anonymous' : 'Hannah',
-      timeAgo: 'Just now',
-      readTime: '4 min read . Dec 8',
-      category: newTopic,
-      title: newTitle.toUpperCase(),
-      image: 'https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=600&q=80',
-      content: newBody,
-      bookmarked: false,
-      liked: false,
-    };
+      readTime: '3 min read',
+      excerpt: newBody.trim().slice(0, 120) + '...',
+      content: newBody.trim(),
+      likes: 1,
+      liked: true,
+      saved: true,
+    });
 
-    onPublishStory(createdStory);
     setNewTitle('');
     setNewBody('');
-    setWriteError('');
+    setIsPreviewing(false);
     setSubView('feed');
-  }
+  };
 
-  // SUB-VIEW 1: STORY READER
-  if (subView === 'reader' && activeStory !== null) {
-    return (
-      <div>
-        <button
-          type="button"
-          onClick={() => setSubView('feed')}
-          className="w-7 h-7 rounded-full bg-[#B46A72] text-white text-xs flex items-center justify-center mb-2 cursor-pointer"
-        >
-          {'<'}
-        </button>
+  return (
+    <section className="max-w-5xl mx-auto px-4 pt-5 pb-28 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-title text-lg tracking-[2px] text-[#923C45] uppercase m-0">
+            HER STORIES
+          </h2>
+          <span className="font-tagline text-[#A8B58A] text-base">
+            read, reflect & write your chapters
+          </span>
+        </div>
 
-        <div className="bg-[#F2E2E4] rounded-[28px] p-4 shadow-sm">
-          <h3 className="font-title text-xs leading-relaxed text-[#B46A72] tracking-[1.5px] mb-3">
-            {activeStory.title}
-          </h3>
-
-          <div className="flex items-center gap-3 mb-3">
-            <div className="flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-gradient-to-b from-[#bfe6ff] to-[#8ab946] inline-block"></span>
-              <span className="text-[10px] font-medium">{activeStory.author}</span>
-            </div>
-            <span className="text-[10px] text-gray-600">{activeStory.readTime}</span>
-          </div>
-
-          <img
-            src={activeStory.image}
-            alt={activeStory.title}
-            className="w-full h-48 object-cover mb-3"
-          />
-
-          <p className="text-xs leading-relaxed text-[#222] whitespace-pre-line">
-            {activeStory.content}
-          </p>
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: 'feed', label: 'FEED' },
+            { id: 'library', label: `LIBRARY (${savedStories.length})` },
+            { id: 'following', label: 'FOLLOWING' },
+            { id: 'write', label: '+ WRITE' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSubView(tab.id)}
+              className={`px-4 py-1.5 rounded-full font-title text-xs tracking-[1.5px] cursor-pointer ${
+                subView === tab.id
+                  ? 'bg-[#B46A72] text-white border-0'
+                  : 'bg-[#FADCE3]/70 text-[#923C45] border border-[#F7C8D3]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
-    );
-  }
 
-  // SUB-VIEW 2: SAVED STORIES LIBRARY
-  if (subView === 'library') {
-    return (
-      <div>
-        <button
-          type="button"
-          onClick={() => setSubView('feed')}
-          className="w-7 h-7 rounded-full bg-[#B46A72] text-white text-xs flex items-center justify-center mb-2 cursor-pointer"
-        >
-          {'<'}
-        </button>
-
-        <div className="bg-[#F2E2E4] rounded-[28px] p-4 shadow-sm min-h-[480px]">
-          <div className="bg-white rounded-full px-4 py-2 text-center font-title text-xs tracking-[3px] text-[#923C45] mb-4 shadow-sm">
-            📖 SAVED STORIES ({savedStories.length})
-          </div>
-
-          {savedStories.length === 0 ? (
-            <p className="text-center text-xs text-[#923C45] py-10">
-              No saved stories yet. Click "Save" on any story in the feed!
-            </p>
-          ) : (
-            savedStories.map(function (story, idx) {
-              return (
-                <StoryCard
-                  key={story.id}
-                  story={story}
-                  index={idx}
-                  onToggleBookmark={onToggleBookmark}
-                  onToggleLike={onToggleLike}
-                  onSelectStory={handleOpenStory}
-                />
-              );
-            })
-          )}
-        </div>
-      </div>
-    );
-  }
-
-  // SUB-VIEW 3: WRITE A STORY
-  if (subView === 'write') {
-    return (
-      <div>
-        <button
-          type="button"
-          onClick={() => setSubView('feed')}
-          className="w-7 h-7 rounded-full bg-[#B46A72] text-white text-xs flex items-center justify-center mb-2 cursor-pointer"
-        >
-          {'<'}
-        </button>
-
-        <form onSubmit={handleCreateStory} className="bg-[#F2E2E4] rounded-[28px] p-4 shadow-sm">
-          <div className="bg-white rounded-full px-4 py-2 flex items-center gap-2 mb-3">
-            <span className="font-title text-[10px] tracking-[2px] text-[#B46A72]">TITLE:</span>
+      {subView === 'feed' && (
+        <>
+          <div className="flex flex-col sm:flex-row gap-3">
             <input
               type="text"
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              placeholder="Enter story title..."
-              className="w-full text-xs focus:outline-none"
+              placeholder="Search stories..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="auth-input flex-1 rounded-full"
             />
-          </div>
-
-          <div className="flex flex-wrap gap-1.5 pb-3 mb-3 border-b border-[#F7C8D3]">
-            {['Love', 'Relationship', 'Education', 'Work'].map(function (topic) {
-              return (
+            <div className="flex flex-wrap gap-1.5">
+              {TOPICS.map((topic) => (
                 <button
                   key={topic}
                   type="button"
-                  onClick={() => setNewTopic(topic)}
-                  className={`px-3 py-1 rounded-full text-[10px] font-medium cursor-pointer ${
-                    newTopic === topic
-                      ? 'bg-[#B46A72] text-white'
-                      : 'bg-white text-[#222]'
+                  onClick={() => setSelectedTopic(topic)}
+                  className={`px-3.5 py-1.5 rounded-full font-title text-[11px] tracking-[1px] cursor-pointer ${
+                    selectedTopic === topic
+                      ? 'bg-[#923C45] text-white border-0'
+                      : 'bg-white text-[#923C45] border border-[#F7C8D3]'
                   }`}
                 >
                   {topic}
                 </button>
-              );
-            })}
-          </div>
-
-          {writeError !== '' ? (
-            <div className="bg-white text-[#923C45] text-xs p-2 rounded-xl mb-2">
-              {writeError}
+              ))}
             </div>
-          ) : null}
-
-          <textarea
-            rows="9"
-            value={newBody}
-            onChange={(e) => setNewBody(e.target.value)}
-            placeholder="Write your story here..."
-            className="w-full bg-transparent text-xs focus:outline-none mb-3"
-          ></textarea>
-
-          <div className="flex justify-between items-center pt-2 border-t border-[#F7C8D3]">
-            <label className="flex items-center gap-2 text-[10px] cursor-pointer">
-              <input
-                type="checkbox"
-                checked={postAnonymously}
-                onChange={(e) => setPostAnonymously(e.target.checked)}
-              />
-              <span>Post Anonymously</span>
-            </label>
-
-            <button
-              type="submit"
-              className="px-5 py-1.5 rounded-full bg-[#B46A72] text-white font-title text-[10px] tracking-[2px] cursor-pointer"
-            >
-              POST STORY
-            </button>
           </div>
-        </form>
-      </div>
-    );
-  }
 
-  // MAIN STORIES FEED VIEW
-  return (
-    <div className="bg-[#F2E2E4] rounded-[28px] p-4 shadow-sm min-h-[540px] flex flex-col justify-between">
-      <div>
-        {/* Live Search Pill */}
-        <div className="bg-white rounded-full px-3 py-2 flex items-center mb-3 shadow-sm">
-          <span className="w-7 h-7 rounded-full border border-[#F7C8D3] text-[#B46A72] flex items-center justify-center text-xs mr-2">
-            🔍
-          </span>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="SEARCH STORIES"
-            className="w-full text-center font-title text-[10px] tracking-[3px] text-[#923C45] focus:outline-none"
-          />
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className="flex justify-between gap-1 pb-3 mb-3 border-b border-[#F7C8D3] overflow-x-auto">
-          {topics.map(function (topic) {
-            return (
-              <button
-                key={topic}
-                type="button"
-                onClick={() => setSelectedTopic(topic)}
-                className={`rounded-full px-3 py-1.5 text-[10px] font-medium cursor-pointer ${
-                  selectedTopic === topic
-                    ? 'bg-[#F7C8D3] text-[#923C45] font-semibold'
-                    : 'bg-white text-[#222]'
-                }`}
-              >
-                {topic}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="font-title text-[10px] tracking-[3px] text-[#B46A72] mb-3">
-          TRENDING STORIES
-        </div>
-
-        {/* Dynamic Story List via .map() */}
-        {visibleStories.length === 0 ? (
-          <p className="text-center text-xs text-[#923C45] py-6">
-            No stories matched your search.
-          </p>
-        ) : (
-          visibleStories.map(function (story, index) {
-            return (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filteredStories.map((story) => (
               <StoryCard
                 key={story.id}
                 story={story}
-                index={index}
-                onToggleBookmark={onToggleBookmark}
                 onToggleLike={onToggleLike}
-                onSelectStory={handleOpenStory}
+                onToggleSave={onToggleSave}
+                onReadStory={setReadingStory}
               />
-            );
-          })
-        )}
-      </div>
+            ))}
+          </div>
+        </>
+      )}
 
-      {/* Bottom 3 Action Circles: Feed | Library | Write */}
-      <div className="flex justify-around items-center pt-3">
-        <button
-          type="button"
-          onClick={() => setSubView('feed')}
-          className="w-12 h-12 rounded-full bg-[#923C45] text-[#F7C8D3] flex items-center justify-center text-lg cursor-pointer"
-          title="Stories Feed"
-        >
-          👥
-        </button>
-        <button
-          type="button"
-          onClick={() => setSubView('library')}
-          className="w-12 h-12 rounded-full bg-[#F7C8D3] text-[#B46A72] flex items-center justify-center text-lg cursor-pointer"
-          title="Saved Stories Library"
-        >
-          📖
-        </button>
-        <button
-          type="button"
-          onClick={() => setSubView('write')}
-          className="w-12 h-12 rounded-full bg-[#F7C8D3] text-[#B46A72] flex items-center justify-center text-lg cursor-pointer"
-          title="Write a Story"
-        >
-          ✎
-        </button>
-      </div>
-    </div>
+      {subView === 'library' && (
+        <div className="space-y-4">
+          <div className="flex gap-2">
+            {['Current Reads', 'Archive', 'Reading List'].map((lt) => (
+              <button
+                key={lt}
+                type="button"
+                onClick={() => setLibraryTab(lt)}
+                className={`px-4 py-1.5 rounded-full font-title text-xs tracking-[1px] cursor-pointer ${
+                  libraryTab === lt
+                    ? 'bg-[#A8B58A] text-white border-0'
+                    : 'bg-white text-[#4A2529] border border-[#F7C8D3]'
+                }`}
+              >
+                {lt}
+              </button>
+            ))}
+          </div>
+
+          {savedStories.length === 0 ? (
+            <p className="font-body text-sm text-[#B99A9E] bg-white p-8 rounded-3xl border border-[#F7C8D3] text-center">
+              No stories in {libraryTab} yet. Save a story from the Feed!
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {savedStories.map((story) => (
+                <StoryCard
+                  key={story.id}
+                  story={story}
+                  onToggleLike={onToggleLike}
+                  onToggleSave={onToggleSave}
+                  onReadStory={setReadingStory}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {subView === 'following' && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[
+            { name: 'Selene Vance', genre: 'Mythology & Retellings', storiesCount: 12 },
+            { name: 'Clara Morales', genre: 'Student Reflections', storiesCount: 8 },
+            { name: 'Aria Chen', genre: 'Soft Poetry & Essays', storiesCount: 15 },
+          ].map((author) => (
+            <div
+              key={author.name}
+              className="bg-white rounded-3xl p-5 border-2 border-[#F7C8D3] text-center space-y-2"
+            >
+              <div className="w-12 h-12 rounded-full bg-[#FADCE3] text-[#923C45] font-title text-lg mx-auto flex items-center justify-center">
+                {author.name[0]}
+              </div>
+              <h3 className="font-title text-sm text-[#4A2529] m-0">{author.name}</h3>
+              <p className="font-body text-xs text-[#923C45] m-0">{author.genre}</p>
+              <span className="font-body text-[11px] text-[#B99A9E] block">
+                {author.storiesCount} published stories
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {subView === 'write' && (
+        <div className="bg-white rounded-3xl p-6 border-2 border-[#F7C8D3] space-y-4">
+          {!isPreviewing ? (
+            <>
+              <h3 className="font-title text-sm tracking-[2px] text-[#923C45] uppercase m-0">
+                WRITE A NEW STORY
+              </h3>
+              <input
+                type="text"
+                placeholder="Story Title..."
+                value={newTitle}
+                onChange={(e) => setNewTitle(e.target.value)}
+                className="auth-input w-full rounded-full box-border"
+              />
+              <select
+                value={newTopic}
+                onChange={(e) => setNewTopic(e.target.value)}
+                className="auth-input rounded-full text-xs"
+              >
+                {TOPICS.filter((t) => t !== 'All').map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </select>
+              <textarea
+                rows={7}
+                placeholder="Pour your story onto the page..."
+                value={newBody}
+                onChange={(e) => setNewBody(e.target.value)}
+                className="auth-input w-full rounded-3xl box-border"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <label className="font-body text-xs text-[#4A2529] flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={postAnonymously}
+                    onChange={(e) => setPostAnonymously(e.target.checked)}
+                  />
+                  Publish anonymously
+                </label>
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsPreviewing(true)}
+                    className="btn-hs-outline rounded-full cursor-pointer"
+                  >
+                    PREVIEW STORY
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handlePublish}
+                    className="btn-hs-primary rounded-full cursor-pointer"
+                  >
+                    PUBLISH
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <div className="space-y-4">
+              <span className="font-title text-[10px] tracking-[2px] text-[#A8B58A] uppercase">
+                STORY PREVIEW
+              </span>
+              <h3 className="font-tan text-2xl text-[#923C45] m-0">
+                {newTitle || 'Untitled Story'}
+              </h3>
+              <p className="font-body text-xs text-[#B99A9E]">
+                By {postAnonymously ? 'Anonymous' : 'Hannah'} · {newTopic}
+              </p>
+              <p className="font-body text-sm text-[#4A2529] whitespace-pre-line leading-relaxed bg-[#FAF4EC] p-5 rounded-2xl">
+                {newBody || 'Your story body will appear here...'}
+              </p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsPreviewing(false)}
+                  className="btn-hs-outline rounded-full cursor-pointer"
+                >
+                  BACK TO EDIT
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePublish}
+                  className="btn-hs-primary rounded-full cursor-pointer"
+                >
+                  PUBLISH NOW
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {readingStory && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            onClick={() => setReadingStory(null)}
+            className="fixed inset-0 bg-[#4A2529]/35"
+          />
+          <div className="relative z-10 w-full max-w-xl bg-[#F5EFE4] rounded-3xl p-6 border-2 border-[#B46A72] max-h-[85vh] overflow-y-auto space-y-3">
+            <div className="flex items-center justify-between">
+              <span className="font-title text-[10px] tracking-[2px] px-3 py-0.5 rounded-full bg-[#FADCE3] text-[#923C45]">
+                {readingStory.topic}
+              </span>
+              <button
+                type="button"
+                onClick={() => setReadingStory(null)}
+                className="bg-transparent border-0 text-[#4A2529] cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <h3 className="font-tan text-2xl text-[#923C45] m-0">
+              {readingStory.title}
+            </h3>
+            <p className="font-body text-xs text-[#B99A9E]">
+              By {readingStory.author} · {readingStory.readTime}
+            </p>
+            <p className="font-body text-sm text-[#4A2529] leading-relaxed whitespace-pre-line">
+              {readingStory.content}
+            </p>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
