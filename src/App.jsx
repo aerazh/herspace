@@ -9,44 +9,66 @@ import StoriesSection from './components/StoriesSection';
 import { NotificationsView, ProfileSettingsView } from './components/SecondaryViews';
 
 const INITIAL_TASKS = [
-  { id: 1, title: 'Finish USERDES mobile wireframes', category: 'School', dueDate: 'Thu 5PM', completed: false },
-  { id: 2, title: 'Review DISCRET truth tables', category: 'School', dueDate: 'Fri 9AM', completed: true },
-  { id: 3, title: 'Prepare night shift apron & name tag', category: 'Work', dueDate: 'Thu 6PM', completed: false },
-  { id: 4, title: 'Evening 20-minute stretch & hydration', category: 'Health', dueDate: null, completed: true },
+  { id: 1, title: 'RESEARCH', category: 'SCHOOL', dueDate: 'Tomorrow', completed: false },
+  { id: 2, title: 'USERDES', category: 'SCHOOL', dueDate: null, completed: false },
+  { id: 3, title: 'CAFE SHIFT', category: 'WORK', dueDate: null, completed: false },
+  { id: 4, title: 'INVENTORY', category: 'WORK', dueDate: null, completed: true },
+  { id: 5, title: 'PAY RENT', category: 'FINANCE', dueDate: 'Tomorrow', completed: false },
+  { id: 6, title: 'BUDGET', category: 'FINANCE', dueDate: null, completed: true },
+  { id: 7, title: 'RENEW ID', category: 'PERSONAL', dueDate: null, completed: true },
+  { id: 8, title: 'JOURNAL', category: 'PERSONAL', dueDate: null, completed: true },
+  { id: 9, title: 'LAUNDRY', category: 'HOME', dueDate: null, completed: true },
+  { id: 10, title: 'VITAMINS', category: 'HEALTH', dueDate: '8PM', completed: true },
 ];
 
 const INITIAL_SCHEDULE = [
-  { id: 1, title: 'DISCRET', time: '7:30 AM - 9:00 AM', location: 'Room 204', type: 'SCHOOL' },
-  { id: 2, title: 'USERDES', time: '9:30 AM - 11:00 AM', location: 'Room 318', type: 'SCHOOL' },
-  { id: 3, title: 'QUAMET1', time: '11:30 AM - 1:00 PM', location: 'Room 402', type: 'SCHOOL' },
-  { id: 4, title: 'WORK NIGHT SHIFT', time: '6:00 PM - 11:00 PM', location: 'Main Branch', type: 'WORK' },
+  { id: 1, title: 'DISCRET', time: '7:30AM - 9:30AM', location: 'Room 204', type: 'SCHOOL' },
+  { id: 2, title: 'USERDES', time: '9:30AM - 11:30AM', location: 'Room 318', type: 'SCHOOL' },
+  { id: 3, title: 'QUAMET1', time: '1:30PM - 3:30 PM', location: 'Room 402', type: 'SCHOOL' },
+  { id: 4, title: 'WORK NIGHT SHIFT', time: '5:00PM - 11:30PM', location: 'Main Branch', type: 'WORK' },
 ];
 
 const INITIAL_STORIES = [
   {
     id: 1,
-    title: 'Letters Persephone Never Sent',
-    topic: 'Mythology',
-    author: 'Selene Vance',
-    readTime: '4 min read',
-    excerpt: 'Between pomegranate seeds and winter frost, she learned that softness is its own kind of crown.',
+    title: "SEEK ATHENA'S SHARP STRATEGY, NOT ARES' BRUTE FORCE",
+    topic: 'Education',
+    author: 'Flare Hennessy',
+    timeAgo: '19h',
+    readTime: '5 min read . Jul 23',
+    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80',
     content:
-      'Between pomegranate seeds and winter frost, she learned that softness is its own kind of crown.\n\nEvery spring she returned not as the girl who had been taken, but as the woman who knew how to tend both gardens.',
-    likes: 34,
+      'True strength is never loud. While Ares rushes headfirst into chaos, Athena pauses, observes the board, and moves with quiet precision.\n\nIn college, career, and life, clarity beats exhaustion every single time.',
+    likes: 42,
     liked: false,
     saved: true,
   },
   {
     id: 2,
-    title: 'Romanticizing 6 AM Commutes',
-    topic: 'Student Life',
-    author: 'Clara Morales',
-    readTime: '3 min read',
-    excerpt: 'How a thermos of warm matcha and a quiet playlist turned exhausting mornings into peace.',
+    title: 'LIKE ICARUS, WE FLY HIGH- BUT WAX WINGS MELT NEAR THE SUN',
+    topic: 'Work',
+    author: 'Ali Hazewood',
+    timeAgo: '23h',
+    readTime: '7 min read . Jul 23',
+    image: 'https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=600&q=80',
     content:
-      'How a thermos of warm matcha and a quiet playlist turned exhausting mornings into peace.\n\nInstead of rushing through the dawn, I started treating the first thirty minutes of the day as sacred quiet.',
-    likes: 21,
+      "There is a certain pride in being the woman who can do it all.\n\nThe one balancing classes, deadlines, work shifts, relationships, and expectations without ever slowing down.\n\nFor a while, it feels empowering.\n\nPeople admire your discipline. They praise your resilience. You convince yourself that exhaustion is simply the price of success.\n\nBut burnout doesn't arrive all at once.\n\nIt appears quietly.\n\nIn unread messages. In sleepless nights. In losing joy for the things you once loved.\n\nLike Icarus, we keep flying higher—chasing dreams, opportunities, and achievements. Yet sometimes, in reaching for the sun, we forget that even strong wings have limits.\nThe lesson was never to stop flying.\nIt's to remember that rest is not weakness.\nYou do not have to earn your worth through exhaustion.\nDream boldly. Fly high.\nBut take care of your wings, too. 🌸",
+    likes: 89,
     liked: true,
+    saved: false,
+  },
+  {
+    id: 3,
+    title: 'WE ARE ALL ORPHEUS, LOOKING BACK AND CHASING SHADOWS',
+    topic: 'Love',
+    author: 'Abby Jimenez',
+    timeAgo: '2d',
+    readTime: '6 min read . Jul 21',
+    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80',
+    content:
+      'Sometimes the hardest part of growth is trusting the path ahead without turning around to double-check what we already outgrew.\n\nKeep walking forward into the light.',
+    likes: 64,
+    liked: false,
     saved: false,
   },
 ];
@@ -54,33 +76,54 @@ const INITIAL_STORIES = [
 const INITIAL_DISCUSSIONS = [
   {
     id: 1,
-    author: 'Anonymous Sister',
-    timeAgo: '2h ago',
-    title: 'How do you balance working night shifts with morning classes?',
-    content: 'I have a 9:30 AM lecture right after closing shifts twice a week. Any realistic sleep or meal prep tips?',
-    likes: 19,
+    author: 'anonymous',
+    timeAgo: '1h',
+    title: "What's one lesson every woman should learn before graduating?",
+    content: "What's one lesson every woman should learn before graduating?",
+    likes: 24,
     liked: false,
     replies: [
-      { id: 101, author: 'Maya', text: 'Prep overnight oats before your shift so breakfast requires zero brainpower!' },
-      { id: 102, author: 'Chloe', text: 'A strict 90-minute afternoon power nap on shift days saved my GPA.' },
+      { id: 101, author: 'Camille R.', timeAgo: '42m', text: 'Learn how to negotiate your starting salary and never apologize for asking questions!' },
+      { id: 102, author: 'anonymous', timeAgo: '18m', text: "Build a small emergency fund even if it's just ₱200 a week. Peace of mind hits different." },
+      { id: 103, author: 'Bianca M.', timeAgo: '5m', text: 'Protect your rest days as seriously as your deadlines.' },
     ],
   },
   {
     id: 2,
-    author: 'Sofia R.',
-    timeAgo: '5h ago',
-    title: 'Favorite cozy study spots around campus?',
-    content: 'Looking for somewhere quiet with outlets where I can finish my UI prototype this week.',
-    likes: 12,
+    author: 'anonymous',
+    timeAgo: '3h',
+    title: "I'm moving out for the first time, any tips?",
+    content: "I'm moving out for the first time, any tips?",
+    likes: 15,
+    liked: false,
+    replies: [],
+  },
+  {
+    id: 3,
+    author: 'anonymous',
+    timeAgo: '3h',
+    title: 'How do you balance work and college?',
+    content: 'How do you balance work and college?',
+    likes: 31,
     liked: true,
+    replies: [],
+  },
+  {
+    id: 4,
+    author: 'anonymous',
+    timeAgo: '4h',
+    title: 'Best budget meal prep ideas for busy exam weeks?',
+    content: 'Best budget meal prep ideas for busy exam weeks?',
+    likes: 18,
+    liked: false,
     replies: [],
   },
 ];
 
 const INITIAL_NOTIFICATIONS = [
-  { id: 1, category: 'COMMUNITY', message: 'Maya replied to your saved discussion on night shifts.', time: '15m ago', unread: true },
-  { id: 2, category: 'TASKS', message: 'Reminder: Finish USERDES mobile wireframes due today at 5PM.', time: '1h ago', unread: true },
-  { id: 3, category: 'STORIES', message: 'Selene Vance published a new Mythology chapter.', time: 'Yesterday', unread: false },
+  { id: 1, category: 'COMMUNITY', message: 'Camille R. replied to your saved discussion.', time: '42m ago', unread: true },
+  { id: 2, category: 'TASKS', message: 'Reminder: Research paper due tomorrow.', time: '1h ago', unread: true },
+  { id: 3, category: 'STORIES', message: 'Ali Hazewood published a new story.', time: '23h ago', unread: false },
 ];
 
 function App() {
@@ -128,7 +171,7 @@ function App() {
   const unreadCount = notifications.filter((n) => n.unread).length;
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col pt-3">
       <Header
         activeTab={activeTab}
         setActiveTab={setActiveTab}
@@ -149,7 +192,7 @@ function App() {
           <WeekSection
             scheduleEvents={scheduleEvents}
             onAddScheduleEvent={handleAddScheduleEvent}
-            tasks={tasks}
+            setActiveTab={setActiveTab}
           />
         )}
 

@@ -1,26 +1,31 @@
+// src/components/StoryCard.jsx
 import React from 'react';
 
 function StoryCard({ story, onToggleLike, onToggleSave, onReadStory }) {
   return (
-    <article className="bg-white rounded-3xl p-5 border-2 border-[#F7C8D3] flex flex-col justify-between shadow-xs">
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="font-title text-[10px] tracking-[1.5px] uppercase px-3 py-0.5 rounded-full bg-[#FADCE3] text-[#923C45]">
-            {story.topic}
-          </span>
-          <span className="font-body text-xs text-[#B99A9E]">{story.readTime}</span>
-        </div>
-
-        <h3 className="font-tan text-xl text-[#923C45] mt-1 mb-1.5">
-          {story.title}
-        </h3>
-        <p className="font-body text-xs text-[#4A2529]/80 leading-relaxed mb-3">
-          {story.excerpt}
-        </p>
+    <article
+      className="p-3.5 rounded-2xl space-y-2"
+      style={{ backgroundColor: '#FAF8F8', border: '1px solid #FADCE3' }}
+    >
+      <div className="flex items-center justify-between">
+        <span
+          className="font-title text-[8px] tracking-[1.5px] uppercase px-2.5 py-0.5 rounded-full"
+          style={{ backgroundColor: '#FADCE3', color: '#923C45' }}
+        >
+          {story.topic}
+        </span>
+        <span className="font-mont text-[9px] text-[#B99A9E]">{story.readTime}</span>
       </div>
 
-      <div className="pt-3 border-t border-[#FADCE3] flex items-center justify-between">
-        <span className="font-body text-xs text-[#4A2529]">
+      <h3 className="font-tan text-lg text-[#923C45] m-0 leading-tight">
+        {story.title}
+      </h3>
+      <p className="font-body text-[11px] text-[#4A2529]/85 m-0 leading-relaxed">
+        {story.excerpt}
+      </p>
+
+      <div className="pt-2 border-t border-[#FADCE3] flex items-center justify-between">
+        <span className="font-mont text-[9px] text-[#555]">
           By <strong>{story.author}</strong>
         </span>
 
@@ -28,9 +33,8 @@ function StoryCard({ story, onToggleLike, onToggleSave, onReadStory }) {
           <button
             type="button"
             onClick={() => onToggleLike(story.id)}
-            className={`font-title text-xs bg-transparent border-0 cursor-pointer ${
-              story.liked ? 'text-[#923C45]' : 'text-[#B99A9E]'
-            }`}
+            className="font-title text-[10px] bg-transparent border-0 p-0 cursor-pointer"
+            style={{ color: story.liked ? '#923C45' : '#B99A9E' }}
           >
             ♥ {story.likes}
           </button>
@@ -38,11 +42,12 @@ function StoryCard({ story, onToggleLike, onToggleSave, onReadStory }) {
           <button
             type="button"
             onClick={() => onToggleSave(story.id)}
-            className={`font-title text-[10px] tracking-[1px] px-2.5 py-1 rounded-full border cursor-pointer ${
+            className="font-title text-[8px] tracking-[1px] px-2 py-0.5 rounded-full cursor-pointer"
+            style={
               story.saved
-                ? 'bg-[#A8B58A] text-white border-[#A8B58A]'
-                : 'bg-transparent text-[#923C45] border-[#B46A72]'
-            }`}
+                ? { backgroundColor: '#A8B58A', color: 'white', border: 'none' }
+                : { backgroundColor: 'white', color: '#923C45', border: '1px solid #B46A72' }
+            }
           >
             {story.saved ? 'SAVED' : 'SAVE'}
           </button>
@@ -50,9 +55,10 @@ function StoryCard({ story, onToggleLike, onToggleSave, onReadStory }) {
           <button
             type="button"
             onClick={() => onReadStory(story)}
-            className="font-title text-[10px] tracking-[1.5px] px-3 py-1 rounded-full bg-[#B46A72] text-white border-0 cursor-pointer hover:bg-[#923C45]"
+            className="font-title text-[8px] tracking-[1.5px] px-2.5 py-0.5 rounded-full text-white border-0 cursor-pointer"
+            style={{ backgroundColor: '#B46A72' }}
           >
-            READ
+            READ {">"}
           </button>
         </div>
       </div>

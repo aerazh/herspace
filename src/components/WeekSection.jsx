@@ -1,270 +1,493 @@
 import React, { useState } from 'react';
 
-const DAYS = [
-  { short: 'MON', date: '27' },
-  { short: 'TUE', date: '28' },
-  { short: 'WED', date: '29' },
-  { short: 'THU', date: '30', isToday: true },
-  { short: 'FRI', date: '31' },
-  { short: 'SAT', date: '01' },
-  { short: 'SUN', date: '02' },
-];
+function WeekSection({ scheduleEvents, onAddScheduleEvent, setActiveTab }) {
+  const [showCommitModal, setShowCommitModal] = useState(false);
+  const [showSchedModal, setShowSchedModal] = useState(false);
+  const [schedTab, setSchedTab] = useState('SCHOOL');
+  const [commitText, setCommitText] = useState('');
+  const [commitTime, setCommitTime] = useState('');
+  const [uploadedFileName, setUploadedFileName] = useState('');
 
-function WeekSection({ scheduleEvents, onAddScheduleEvent, tasks }) {
-  const [showModal, setShowModal] = useState(false);
-  const [modalMode, setModalMode] = useState('commitment');
-  const [eventType, setEventType] = useState('SCHOOL');
-  const [title, setTitle] = useState('');
-  const [time, setTime] = useState('');
-  const [location, setLocation] = useState('');
-
-  const completedCount = tasks.filter((t) => t.completed).length;
-  const progressPercent = tasks.length
-    ? Math.round((completedCount / tasks.length) * 100)
-    : 90;
-
-  const openModal = (mode) => {
-    setModalMode(mode);
-    setShowModal(true);
-  };
-
-  const handleCreateEvent = (e) => {
+  const handleAddCommitment = (e) => {
     e.preventDefault();
-    if (!title.trim() || !time.trim()) return;
+    if (!commitText.trim()) return;
 
     onAddScheduleEvent({
       id: Date.now(),
-      title: title.trim().toUpperCase(),
-      time: time.trim(),
-      location: location.trim() || (eventType === 'SCHOOL' ? 'Campus' : 'Shift'),
-      type: modalMode === 'commitment' ? 'PERSONAL' : eventType,
+      title: commitText.trim().toUpperCase(),
+      time: commitTime.trim() || '12:00PM - 1:00PM',
+      location: 'Commitment',
+      type: 'PERSONAL',
     });
 
-    setTitle('');
-    setTime('');
-    setLocation('');
-    setShowModal(false);
+    setCommitText('');
+    setCommitTime('');
+    setShowCommitModal(false);
   };
 
   return (
-    <section className="max-w-5xl mx-auto px-4 pt-5 pb-28 space-y-5">
-      <div className="bg-white rounded-3xl p-5 border-2 border-[#F7C8D3]">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-title text-base tracking-[2px] text-[#923C45] uppercase m-0">
+    <div className="my-container px-4">
+      {/* CALENDAR TIMETABLE GRID BOX */}
+      <div className="calendar-box shadow-sm">
+        <div className="calendar-top flex justify-between items-center">
+          <span style={{ width: '45px' }} />
+          <span style={{ fontFamily: "'TAN', serif", fontSize: '1.2rem', letterSpacing: '3px' }}>
             JULY 2026
-          </h2>
-          <span className="font-tagline text-[#A8B58A] text-base">
-            week 31 · steady & intentional
           </span>
+          <a
+            href="#schedSection"
+            className="no-underline font-mont text-[9px] font-bold text-[#222]"
+          >
+            TODAY{' '}
+            <span
+              className="rounded-full px-1.5 py-0.5 text-white"
+              style={{ backgroundColor: '#A9686E' }}
+            >
+              {">"}
+            </span>
+          </a>
         </div>
 
-        <div className="grid grid-cols-7 gap-2 text-center">
-          {DAYS.map((day) => (
-            <div
-              key={day.short}
-              className={`py-3 rounded-2xl border transition-all ${
-                day.isToday
-                  ? 'bg-[#B46A72] text-white border-[#923C45] shadow-xs'
-                  : 'bg-[#FAF4EC] text-[#4A2529] border-[#F7C8D3]'
-              }`}
-            >
-              <span className="font-title text-[10px] tracking-[1.5px] block">
-                {day.short}
-              </span>
-              <span className="font-tan text-lg block mt-0.5">{day.date}</span>
-            </div>
-          ))}
+        <div className="week-grid-table">
+          <div className="grid-column" />
+
+          <div className="grid-column">
+            <div className="event-box" style={{ backgroundColor: '#A8B58A', top: '42px', height: '72px' }} />
+            <div className="event-box" style={{ backgroundColor: '#F7C8D3', top: '142px', height: '55px' }} />
+          </div>
+
+          <div className="grid-column">
+            <div className="event-box" style={{ backgroundColor: '#A9686E', top: '42px', height: '42px' }} />
+            <div className="event-box" style={{ backgroundColor: '#A8B58A', top: '124px', height: '74px' }} />
+          </div>
+
+          <div className="grid-column">
+            <div className="event-box" style={{ backgroundColor: '#F7C8D3', top: '42px', height: '105px' }} />
+            <div className="event-box" style={{ backgroundColor: '#A9B8C6', top: '175px', height: '36px' }} />
+          </div>
+
+          <div className="thursday-highlight">
+            <div className="event-box" style={{ backgroundColor: '#A9B8C6', top: '60px', height: '76px' }} />
+            <div className="event-box" style={{ backgroundColor: '#A8B58A', top: '155px', height: '32px' }} />
+          </div>
+
+          <div className="grid-column">
+            <div className="event-box" style={{ backgroundColor: '#A8B58A', top: '42px', height: '30px' }} />
+            <div className="event-box" style={{ backgroundColor: '#F7C8D3', top: '92px', height: '105px' }} />
+          </div>
+
+          <div className="grid-column" />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-[#FADCE3] rounded-3xl p-4 text-center border border-[#F7C8D3]">
-              <span className="font-tan text-2xl text-[#923C45] block">9</span>
-              <span className="font-title text-[10px] tracking-[1.5px] text-[#4A2529]">
+      {/* 2-COLUMN SPLIT: 5 COLS LEFT / 7 COLS RIGHT */}
+      <div className="grid grid-cols-12 gap-2.5">
+        {/* LEFT 5 COLS */}
+        <div className="col-span-5">
+          {/* 9 (07/23) & 30 (THURSDAY) SQUARES */}
+          <div className="grid grid-cols-2 gap-1 mb-2">
+            <div
+              className="flex items-center justify-center relative shadow-sm"
+              style={{ backgroundColor: '#F7C8D3', height: '100px' }}
+            >
+              <span className="font-playfair text-5xl font-black text-[#111]">9</span>
+              <span className="absolute bottom-1 left-1.5 font-mont text-[8px] font-bold">
                 07 / 23
               </span>
             </div>
-            <div className="bg-[#B46A72] text-white rounded-3xl p-4 text-center">
-              <span className="font-tan text-2xl block">30</span>
-              <span className="font-title text-[10px] tracking-[1.5px]">
+
+            <div
+              className="flex items-center justify-center relative shadow-sm"
+              style={{ backgroundColor: '#A8B58A', height: '100px' }}
+            >
+              <span className="font-playfair text-5xl font-black text-[#111]">30</span>
+              <span className="font-title absolute bottom-1 right-1 text-[8px] text-white">
                 THURSDAY
               </span>
             </div>
           </div>
 
-          <div className="bg-[#A8B58A] text-white rounded-3xl p-4 flex items-center justify-between">
-            <div>
-              <span className="font-title text-[11px] tracking-[1.5px] block">
-                WEEKLY GOAL
-              </span>
-              <span className="font-body text-xs text-white/90">
-                On track for finals week
+          {/* 90% PROGRESS RING CARD */}
+          <div
+            className="p-3 mb-2 shadow-sm text-center"
+            style={{ backgroundColor: '#A8B58A', borderRadius: '30px' }}
+          >
+            <div
+              className="circle-percent"
+              style={{
+                background:
+                  'conic-gradient(#F7C8D3 0% 90%, rgba(255,255,255,0.3) 90% 100%)',
+              }}
+            >
+              <div className="circle-inner">
+                <div className="circle-text">90%</div>
+              </div>
+            </div>
+          </div>
+
+          {/* WEEKLY PROGRESS MAUVE PILL */}
+          <button
+            type="button"
+            onClick={() => setActiveTab && setActiveTab('tasks')}
+            className="w-full border-0 text-center p-2 mb-2 rounded-full shadow-sm cursor-pointer"
+            style={{ backgroundColor: '#A9686E', color: 'white' }}
+          >
+            <div className="font-title" style={{ fontSize: '8px', letterSpacing: '1px' }}>
+              WEEKLY PROGRESS
+            </div>
+            <div className="flex justify-center items-center gap-1 mt-1">
+              <span className="font-tan text-lg">9/10</span>
+              <span
+                className="font-title text-left"
+                style={{ fontSize: '8px', lineHeight: 1.1 }}
+              >
+                TASK
+                <br />
+                COMPLETED
               </span>
             </div>
-            <span className="font-tan text-2xl">{progressPercent}%</span>
-          </div>
+          </button>
 
-          <div className="space-y-2.5">
-            <button
-              type="button"
-              onClick={() => openModal('commitment')}
-              className="btn-hs-primary w-full rounded-full cursor-pointer text-xs"
+          {/* ADD COMMITMENTS BUTTON */}
+          <button
+            type="button"
+            onClick={() => setShowCommitModal(true)}
+            className="w-full border-0 rounded-full flex justify-between items-center p-2 mb-2 shadow-sm cursor-pointer"
+            style={{ backgroundColor: '#F7C8D3' }}
+          >
+            <i className="bi bi-calendar-plus" style={{ fontSize: '1.2rem', color: '#A9686E' }} />
+            <span
+              className="font-title text-white text-left"
+              style={{ fontSize: '8px', lineHeight: 1.1 }}
             >
-              + ADD COMMITMENTS
-            </button>
-            <button
-              type="button"
-              onClick={() => openModal('schedule')}
-              className="btn-hs-outline w-full rounded-full cursor-pointer text-xs"
+              ADD
+              <br />
+              COMMITMENTS
+            </span>
+            <span
+              className="rounded-full px-1.5 py-0.5 text-white text-[9px] font-bold"
+              style={{ backgroundColor: '#A9686E' }}
             >
-              + ADD SCHEDULES
-            </button>
-          </div>
+              +
+            </span>
+          </button>
 
-          <div className="bg-white rounded-3xl p-4 border-2 border-[#F7C8D3]">
-            <h3 className="font-title text-xs tracking-[2px] text-[#923C45] uppercase mb-1.5">
-              FREE TIME TODAY
-            </h3>
-            <p className="font-body text-xs text-[#4A2529] m-0">
-              <strong>1:00 PM – 4:30 PM</strong> (3.5 hrs open between classes & shift)
-            </p>
+          {/* ADD SCHEDULES BUTTON */}
+          <button
+            type="button"
+            onClick={() => setShowSchedModal(true)}
+            className="w-full border-0 rounded-full flex justify-between items-center p-2 mb-2 shadow-sm cursor-pointer"
+            style={{ backgroundColor: '#F7C8D3' }}
+          >
+            <i className="bi bi-calendar2-week" style={{ fontSize: '1.2rem', color: '#A9686E' }} />
+            <span
+              className="font-title text-white text-left"
+              style={{ fontSize: '8px', lineHeight: 1.1 }}
+            >
+              ADD
+              <br />
+              SCHEDULES
+            </span>
+            <span
+              className="rounded-full px-1.5 py-0.5 text-white text-[9px] font-bold"
+              style={{ backgroundColor: '#A9686E' }}
+            >
+              +
+            </span>
+          </button>
+
+          {/* FREE TIME TODAY CARD */}
+          <div
+            className="bg-white p-2 mt-2 ml-1"
+            style={{ border: '1px solid #F7C8D3', boxShadow: '-7px 7px 0px #C7999E' }}
+          >
+            <div className="flex items-start gap-1">
+              <i
+                className="bi bi-exclamation-lg"
+                style={{ fontSize: '1.8rem', color: '#A9686E', lineHeight: 1 }}
+              />
+              <div>
+                <div className="font-title mb-1 text-[8px] text-[#222]">FREE TIME TODAY</div>
+                <div className="font-mont text-[8.5px] font-bold text-[#222] leading-snug">
+                  11:30AM - 1:30PM
+                  <br />
+                  3:30PM - 5:00PM
+                  <br />
+                  11:30PM ONWARDS
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="md:col-span-2 space-y-4">
-          <div className="bg-[#F7C8D3] rounded-3xl p-4 border border-[#B46A72]/25 flex items-center justify-between">
+        {/* RIGHT 7 COLS */}
+        <div className="col-span-7">
+          {/* NEXT CLASS PILL */}
+          <div
+            className="rounded-full px-3 py-2 mb-2 shadow-sm flex justify-between items-center"
+            style={{ backgroundColor: '#F7C8D3' }}
+          >
             <div>
-              <span className="font-title text-[10px] tracking-[2px] text-[#923C45] uppercase">
-                UP NEXT
-              </span>
-              <p className="font-title text-sm text-[#4A2529] m-0">
-                USERDES — ROOM 318
-              </p>
+              <div className="font-title text-[8.5px] text-[#222]">NEXT CLASS:</div>
+              <div className="font-mont text-[9px] font-bold text-[#222]">ROOM 318</div>
             </div>
-            <span className="font-body text-xs font-semibold text-[#923C45] bg-white px-3 py-1 rounded-full">
-              9:30 AM – 11:00 AM
-            </span>
+            <div className="text-right">
+              <div className="font-tan text-lg text-white leading-none">USERDES</div>
+              <button
+                type="button"
+                onClick={() => setActiveTab && setActiveTab('tasks')}
+                className="font-title bg-transparent border-0 p-0 text-[7.5px] text-[#222] cursor-pointer"
+              >
+                VIEW PENDING TASK{' '}
+                <span
+                  className="rounded-full px-1 text-white"
+                  style={{ backgroundColor: '#A9686E' }}
+                >
+                  {">"}
+                </span>
+              </button>
+            </div>
           </div>
 
-          <div className="bg-white rounded-3xl p-5 border-2 border-[#F7C8D3]">
-            <h3 className="font-title text-sm tracking-[2px] text-[#923C45] uppercase mb-3">
-              TODAY'S SCHEDULE
-            </h3>
+          {/* TODAY'S SCHEDULE CARD */}
+          <div className="shadow-sm mb-3" id="schedSection">
+            <div className="bg-white text-center py-2">
+              <div
+                className="font-title"
+                style={{ fontSize: '11px', letterSpacing: '2px', color: '#222' }}
+              >
+                TODAY'S SCHEDULE
+              </div>
+              <div className="font-mont text-[8.5px] font-bold text-[#222]">
+                JULY 23 2026
+              </div>
+            </div>
 
-            <div className="space-y-2.5">
-              {scheduleEvents.map((ev) => {
-                const badgeStyle =
-                  ev.type === 'WORK'
-                    ? 'bg-[#A9B8C6]/35 text-[#4A2529]'
-                    : ev.type === 'PERSONAL'
-                    ? 'bg-[#A8B58A]/30 text-[#4A2529]'
-                    : 'bg-[#FADCE3] text-[#923C45]';
+            <div className="p-2 space-y-1.5" style={{ backgroundColor: '#F7C8D3' }}>
+              {scheduleEvents.map((ev) => (
+                <div
+                  key={ev.id}
+                  className="rounded-full px-3 py-2 flex justify-between items-center"
+                  style={{ backgroundColor: '#A8B58A' }}
+                >
+                  <span className="font-mont text-[9px] font-bold text-[#222]">
+                    {ev.time}
+                  </span>
+                  <span className="font-title text-[8px] text-right text-[#222] leading-tight">
+                    {ev.type === 'SCHOOL' ? `CLASS: ${ev.title}` : ev.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-                return (
-                  <div
-                    key={ev.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-2xl bg-[#FAF4EC] border border-[#F7C8D3]"
-                  >
-                    <div>
-                      <span
-                        className={`font-title text-[10px] tracking-[1.5px] px-2.5 py-0.5 rounded-full uppercase ${badgeStyle}`}
-                      >
-                        {ev.type}
-                      </span>
-                      <p className="font-title text-sm text-[#4A2529] mt-1 mb-0">
-                        {ev.title}
-                      </p>
-                      <span className="font-body text-xs text-[#4A2529]/75">
-                        {ev.location}
-                      </span>
-                    </div>
-                    <span className="font-body text-xs font-semibold text-[#923C45] mt-2 sm:mt-0">
-                      {ev.time}
-                    </span>
-                  </div>
-                );
-              })}
+          {/* THIS WEEK SUMMARY CARD */}
+          <div
+            className="bg-white p-3 mt-2 mr-1"
+            style={{
+              borderRadius: '34px',
+              border: '1px solid #F7C8D3',
+              boxShadow: '9px 9px 0px #DFC3C6',
+            }}
+          >
+            <div className="text-center mb-2 flex items-center justify-center gap-1">
+              <i className="bi bi-calendar-heart" style={{ fontSize: '1.3rem', color: '#B46A72' }} />
+              <span style={{ fontFamily: "'Daydream', cursive", fontSize: '1.6rem', color: '#B46A72' }}>
+                This Week
+              </span>
+            </div>
+
+            <div
+              className="flex items-center gap-2 pb-1 mb-2"
+              style={{ borderBottom: '1px solid #FADCE3' }}
+            >
+              <i className="bi bi-flower3" style={{ color: '#B46A72' }} />
+              <span className="font-mont font-bold text-xs" style={{ color: '#923C45' }}>
+                2
+              </span>
+              <span className="font-title text-[8.5px]">TASKS DUE</span>
+            </div>
+
+            <div
+              className="flex items-center gap-2 pb-1 mb-2"
+              style={{ borderBottom: '1px solid #FADCE3' }}
+            >
+              <i className="bi bi-flower3" style={{ color: '#B46A72' }} />
+              <span className="font-mont font-bold text-xs" style={{ color: '#923C45' }}>
+                15
+              </span>
+              <span className="font-title text-[8.5px]">HOURS FREE TIME</span>
+            </div>
+
+            <div className="flex justify-between items-center mb-2">
+              <div>
+                <div className="font-title text-[8px]">BEST STUDY BLOCK</div>
+                <div className="font-mont text-[9px] font-bold">WEDNESDAY 2PM–5PM</div>
+              </div>
+              <i className="bi bi-clock-history" style={{ fontSize: '1.4rem', color: '#B46A72' }} />
+            </div>
+
+            <div
+              className="rounded-full px-2 py-1 flex items-center gap-1"
+              style={{ backgroundColor: '#F7C8D3' }}
+            >
+              <i className="bi bi-exclamation-lg" style={{ fontSize: '1.2rem', color: '#B46A72' }} />
+              <div>
+                <div className="font-title text-[7.5px]">NEXT DEADLINE:</div>
+                <div className="font-title text-[8px]">RESEARCH PAPER ( TOMORROW )</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {showModal && (
+      {/* ADD COMMITMENTS MODAL */}
+      {showCommitModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            onClick={() => setShowModal(false)}
-            className="fixed inset-0 bg-[#4A2529]/35"
+            onClick={() => setShowCommitModal(false)}
+            className="fixed inset-0 bg-black/35"
           />
-          <form
-            onSubmit={handleCreateEvent}
-            className="relative z-10 w-full max-w-md bg-[#F5EFE4] rounded-3xl p-6 border-2 border-[#B46A72] space-y-4"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-title text-sm tracking-[2px] text-[#923C45] uppercase m-0">
-                {modalMode === 'commitment' ? 'ADD COMMITMENT' : 'ADD SCHEDULE'}
-              </h3>
+          <div className="relative z-10 w-full max-w-[380px] shadow overflow-hidden">
+            <div className="bg-white py-3 text-center relative">
+              <span
+                className="font-title"
+                style={{ fontSize: '13px', letterSpacing: '4px', color: '#B46A72' }}
+              >
+                ADD COMMITMENTS
+              </span>
               <button
                 type="button"
-                onClick={() => setShowModal(false)}
-                className="bg-transparent border-0 text-[#4A2529] cursor-pointer"
+                onClick={() => setShowCommitModal(false)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-0 text-xs cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            {modalMode === 'schedule' && (
-              <div className="flex gap-2">
+            <form
+              onSubmit={handleAddCommitment}
+              className="p-3"
+              style={{ backgroundColor: '#F7C8D3' }}
+            >
+              <textarea
+                rows={3}
+                value={commitText}
+                onChange={(e) => setCommitText(e.target.value)}
+                placeholder="Write commitment..."
+                className="w-full bg-transparent border-0 p-1 mb-3 text-xs text-[#222] focus:outline-none"
+              />
+              <div className="flex justify-between items-center pt-1">
+                <div className="flex items-center gap-1">
+                  <span
+                    className="font-title"
+                    style={{ fontSize: '10px', letterSpacing: '2px', color: '#222' }}
+                  >
+                    TIME:
+                  </span>
+                  <input
+                    type="text"
+                    value={commitTime}
+                    onChange={(e) => setCommitTime(e.target.value)}
+                    placeholder="00 : 00"
+                    className="bg-transparent border-0 p-0 text-[11px] font-bold text-[#222] w-24 focus:outline-none"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="rounded-full flex items-center justify-center border-0 cursor-pointer font-bold"
+                  style={{
+                    width: '30px',
+                    height: '30px',
+                    backgroundColor: '#B46A72',
+                    color: 'white',
+                  }}
+                >
+                  {">"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ADD SCHEDULE FILE UPLOAD MODAL */}
+      {showSchedModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            onClick={() => setShowSchedModal(false)}
+            className="fixed inset-0 bg-black/35"
+          />
+          <div className="relative z-10 w-full max-w-[380px] shadow overflow-hidden">
+            <div className="bg-white py-3 px-3 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={() => setShowSchedModal(false)}
+                className="rounded-full p-0 flex items-center justify-center border-0 cursor-pointer text-xs font-bold"
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  backgroundColor: '#B46A72',
+                  color: 'white',
+                }}
+              >
+                {">"}
+              </button>
+              <span
+                className="font-title"
+                style={{ fontSize: '13px', letterSpacing: '4px', color: '#B46A72' }}
+              >
+                ADD SCHEDULE
+              </span>
+              <span style={{ width: '28px' }} />
+            </div>
+
+            <div className="p-4" style={{ backgroundColor: '#F7C8D3', minHeight: '220px' }}>
+              <div className="flex justify-around mb-6">
                 {['SCHOOL', 'WORK'].map((tab) => (
                   <button
                     key={tab}
                     type="button"
-                    onClick={() => setEventType(tab)}
-                    className={`flex-1 py-2 rounded-full font-title text-xs tracking-[1.5px] cursor-pointer ${
-                      eventType === tab
-                        ? 'bg-[#B46A72] text-white border-0'
-                        : 'bg-[#FADCE3] text-[#923C45] border-0'
+                    onClick={() => setSchedTab(tab)}
+                    className={`sched-type-pill font-title cursor-pointer ${
+                      schedTab === tab ? 'active' : ''
                     }`}
                   >
                     {tab}
                   </button>
                 ))}
               </div>
-            )}
 
-            <input
-              type="text"
-              placeholder="Title (e.g. Study Group / Shift)"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="auth-input w-full rounded-full box-border"
-            />
-            <input
-              type="text"
-              placeholder="Time (e.g. 2:00 PM - 3:30 PM)"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-              className="auth-input w-full rounded-full box-border"
-            />
-            <input
-              type="text"
-              placeholder="Room or Location"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              className="auth-input w-full rounded-full box-border"
-            />
-
-            <button
-              type="submit"
-              className="btn-hs-primary w-full rounded-full cursor-pointer"
-            >
-              SAVE TO SCHEDULE
-            </button>
-          </form>
+              <div className="text-center pt-2">
+                <label htmlFor="schedFileUpload" className="cursor-pointer">
+                  <i
+                    className="bi bi-upload block"
+                    style={{ fontSize: '3.6rem', color: '#B46A72', lineHeight: 1.1 }}
+                  />
+                  <span
+                    className="font-title"
+                    style={{ fontSize: '11px', letterSpacing: '2px', color: '#222' }}
+                  >
+                    {uploadedFileName || `Upload ${schedTab} Schedule`}
+                  </span>
+                </label>
+                <input
+                  type="file"
+                  id="schedFileUpload"
+                  className="hidden"
+                  accept=".pdf,image/*"
+                  onChange={(e) => {
+                    if (e.target.files?.[0]) {
+                      setUploadedFileName(e.target.files[0].name);
+                    }
+                  }}
+                />
+              </div>
+            </div>
+          </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }
 

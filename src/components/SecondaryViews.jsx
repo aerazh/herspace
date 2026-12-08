@@ -9,58 +9,66 @@ export function NotificationsView({ notifications, onMarkAllRead }) {
       : notifications.filter((n) => n.category === filter);
 
   return (
-    <section className="max-w-3xl mx-auto px-4 pt-5 pb-28 space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="font-title text-lg tracking-[2px] text-[#923C45] uppercase m-0">
-          NOTIFICATIONS
-        </h2>
+    <div className="home-wrapper px-4 space-y-3">
+      <div
+        className="rounded-full text-center py-2 px-4 shadow-sm"
+        style={{ backgroundColor: '#B46A72' }}
+      >
+        <div className="greeting-script-border">Notifications</div>
+        <div className="font-body text-white text-[11px] tracking-[1px]">
+          Gentle Updates & Reminders
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-1.5">
+        <div className="flex gap-1">
+          {['ALL', 'TASKS', 'STORIES', 'COMMUNITY'].map((f) => (
+            <button
+              key={f}
+              type="button"
+              onClick={() => setFilter(f)}
+              className="px-2.5 py-1 rounded-full font-title text-[8px] tracking-[1px] cursor-pointer"
+              style={
+                filter === f
+                  ? { backgroundColor: '#B46A72', color: 'white', border: 'none' }
+                  : { backgroundColor: '#FADCE3', color: '#923C45', border: '1px solid #F7C8D3' }
+              }
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+
         <button
           type="button"
           onClick={onMarkAllRead}
-          className="btn-hs-outline rounded-full py-1.5 px-4 text-xs cursor-pointer"
+          className="font-title text-[8px] tracking-[1px] bg-transparent border-0 text-[#923C45] underline cursor-pointer"
         >
-          MARK ALL AS READ
+          READ ALL
         </button>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {['ALL', 'TASKS', 'STORIES', 'COMMUNITY'].map((f) => (
-          <button
-            key={f}
-            type="button"
-            onClick={() => setFilter(f)}
-            className={`px-4 py-1.5 rounded-full font-title text-xs tracking-[1.5px] cursor-pointer ${
-              filter === f
-                ? 'bg-[#B46A72] text-white border-0'
-                : 'bg-[#FADCE3]/70 text-[#923C45] border border-[#F7C8D3]'
-            }`}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
-
-      <div className="space-y-2.5">
+      <div className="big-bento-card ml-5 space-y-2.5">
         {filtered.map((n) => (
           <div
             key={n.id}
-            className={`p-4 rounded-3xl border-2 flex items-center justify-between ${
-              n.unread
-                ? 'bg-white border-[#B46A72]'
-                : 'bg-[#FAF4EC] border-[#F7C8D3] opacity-80'
-            }`}
+            className="p-3 rounded-2xl flex items-center justify-between gap-2"
+            style={{
+              backgroundColor: n.unread ? 'white' : '#FAF4EC',
+              border: n.unread ? '1.5px solid #B46A72' : '1px solid #FADCE3',
+            }}
           >
             <div>
-              <span className="font-title text-[10px] tracking-[1.5px] text-[#923C45] uppercase">
+              <span className="font-title text-[8px] tracking-[1.5px] text-[#923C45] uppercase">
                 {n.category}
               </span>
-              <p className="font-body text-sm text-[#4A2529] m-0 mt-0.5">{n.message}</p>
+              <p className="font-body text-xs text-[#4A2529] m-0 mt-0.5">{n.message}</p>
             </div>
-            <span className="font-body text-xs text-[#B99A9E] shrink-0">{n.time}</span>
+            <span className="font-mont text-[9px] text-[#B99A9E] shrink-0">{n.time}</span>
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -76,64 +84,73 @@ export function ProfileSettingsView({ mode = 'profile' }) {
   };
 
   return (
-    <section className="max-w-3xl mx-auto px-4 pt-5 pb-28 space-y-5">
-      <h2 className="font-title text-lg tracking-[2px] text-[#923C45] uppercase m-0">
-        {mode === 'settings' ? 'ACCOUNT SETTINGS' : 'MY PROFILE'}
-      </h2>
-
-      <form
-        onSubmit={handleSave}
-        className="bg-white rounded-3xl p-6 border-2 border-[#F7C8D3] space-y-4"
+    <div className="home-wrapper px-4 space-y-3">
+      <div
+        className="rounded-full text-center py-2 px-4 shadow-sm"
+        style={{ backgroundColor: '#B46A72' }}
       >
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-[#B46A72] text-white font-title text-2xl flex items-center justify-center">
+        <div className="greeting-script-border">
+          {mode === 'settings' ? 'Settings' : 'My Profile'}
+        </div>
+        <div className="font-body text-white text-[11px] tracking-[1px]">
+          For Every Woman You Are Becoming
+        </div>
+      </div>
+
+      <form onSubmit={handleSave} className="big-bento-card ml-5 space-y-3">
+        <div className="flex items-center gap-3">
+          <div
+            className="w-14 h-14 rounded-full flex items-center justify-center font-title text-xl"
+            style={{ backgroundColor: '#F7C8D3', border: '2px solid #B46A72', color: '#923C45' }}
+          >
             {displayName[0] || 'H'}
           </div>
           <div>
-            <h3 className="font-tan text-xl text-[#4A2529] m-0">{displayName}</h3>
-            <span className="font-tagline text-[#A8B58A] text-base">
-              member since july 2026
-            </span>
+            <h3 className="font-tan text-lg text-[#4A2529] m-0">{displayName}</h3>
+            <span className="brand-tagline">member since july 2026</span>
           </div>
         </div>
 
         <div>
-          <label className="font-title text-xs tracking-[1.5px] text-[#923C45] block mb-1">
+          <label className="font-title text-[9px] tracking-[1.5px] text-[#923C45] block mb-1">
             DISPLAY NAME
           </label>
           <input
             type="text"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
-            className="auth-input w-full rounded-full box-border"
+            className="auth-input w-full rounded-full box-border text-xs"
           />
         </div>
 
         <div>
-          <label className="font-title text-xs tracking-[1.5px] text-[#923C45] block mb-1">
+          <label className="font-title text-[9px] tracking-[1.5px] text-[#923C45] block mb-1">
             BIO
           </label>
           <textarea
             rows={3}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="auth-input w-full rounded-3xl box-border"
+            className="auth-input w-full rounded-3xl box-border text-xs"
           />
         </div>
 
-        <div className="flex items-center justify-between pt-2">
+        <div className="flex items-center justify-between pt-1">
           {savedToast ? (
-            <span className="font-body text-xs text-[#A8B58A] font-semibold">
-              ✓ Changes saved!
+            <span className="font-mont text-[10px] text-[#A8B58A] font-bold">
+              ✓ Saved!
             </span>
           ) : (
             <span />
           )}
-          <button type="submit" className="btn-hs-primary rounded-full cursor-pointer">
+          <button
+            type="submit"
+            className="btn-hs-primary rounded-full py-2 px-5 text-[10px] cursor-pointer"
+          >
             SAVE CHANGES
           </button>
         </div>
       </form>
-    </section>
+    </div>
   );
 }

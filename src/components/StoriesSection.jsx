@@ -1,41 +1,39 @@
 import React, { useState } from 'react';
-import StoryCard from './StoryCard';
 
-const TOPICS = ['All', 'Mythology', 'Self-Growth', 'Student Life', 'Poetry'];
+const STORY_TABS = ['Love', 'Relationship', 'Education', 'Work'];
 
 function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory }) {
-  const [subView, setSubView] = useState('feed');
-  const [libraryTab, setLibraryTab] = useState('Current Reads');
-  const [selectedTopic, setSelectedTopic] = useState('All');
+  const [screen, setScreen] = useState('dashboard'); // 'dashboard' | 'reader' | 'following' | 'library' | 'write'
+  const [activeCategory, setActiveCategory] = useState('Love');
   const [searchQuery, setSearchQuery] = useState('');
-  const [readingStory, setReadingStory] = useState(null);
+  const [selectedStory, setSelectedStory] = useState(null);
 
   const [newTitle, setNewTitle] = useState('');
-  const [newTopic, setNewTopic] = useState('Mythology');
+  const [newTopic, setNewTopic] = useState('Love');
   const [newBody, setNewBody] = useState('');
-  const [postAnonymously, setPostAnonymously] = useState(false);
-  const [isPreviewing, setIsPreviewing] = useState(false);
 
-  const filteredStories = stories.filter((story) => {
-    const matchesTopic = selectedTopic === 'All' || story.topic === selectedTopic;
-    const matchesSearch =
-      story.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      story.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesTopic && matchesSearch;
-  });
+  const filteredStories = stories.filter((s) =>
+    s.title.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
-  const savedStories = stories.filter((s) => s.saved);
+  const openReader = (story) => {
+    setSelectedStory(story);
+    setScreen('reader');
+  };
 
-  const handlePublish = () => {
-    if (newTitle.trim() === '' || newBody.trim() === '') return;
+  const handlePublish = (e) => {
+    e.preventDefault();
+    if (!newTitle.trim() || !newBody.trim()) return;
 
     onPublishStory({
       id: Date.now(),
-      title: newTitle.trim(),
+      title: newTitle.trim().toUpperCase(),
       topic: newTopic,
-      author: postAnonymously ? 'Anonymous' : 'Hannah',
-      readTime: '3 min read',
-      excerpt: newBody.trim().slice(0, 120) + '...',
+      author: 'Hannah',
+      timeAgo: 'now',
+      readTime: '4 min read . Jul 30',
+      image:
+        'https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80',
       content: newBody.trim(),
       likes: 1,
       liked: true,
@@ -44,277 +42,373 @@ function StoriesSection({ stories, onToggleLike, onToggleSave, onPublishStory })
 
     setNewTitle('');
     setNewBody('');
-    setIsPreviewing(false);
-    setSubView('feed');
+    setScreen('dashboard');
   };
 
   return (
-    <section className="max-w-5xl mx-auto px-4 pt-5 pb-28 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="font-title text-lg tracking-[2px] text-[#923C45] uppercase m-0">
-            HER STORIES
-          </h2>
-          <span className="font-tagline text-[#A8B58A] text-base">
-            read, reflect & write your chapters
-          </span>
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          {[
-            { id: 'feed', label: 'FEED' },
-            { id: 'library', label: `LIBRARY (${savedStories.length})` },
-            { id: 'following', label: 'FOLLOWING' },
-            { id: 'write', label: '+ WRITE' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setSubView(tab.id)}
-              className={`px-4 py-1.5 rounded-full font-title text-xs tracking-[1.5px] cursor-pointer ${
-                subView === tab.id
-                  ? 'bg-[#B46A72] text-white border-0'
-                  : 'bg-[#FADCE3]/70 text-[#923C45] border border-[#F7C8D3]'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {subView === 'feed' && (
-        <>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <input
-              type="text"
-              placeholder="Search stories..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="auth-input flex-1 rounded-full"
-            />
-            <div className="flex flex-wrap gap-1.5">
-              {TOPICS.map((topic) => (
-                <button
-                  key={topic}
-                  type="button"
-                  onClick={() => setSelectedTopic(topic)}
-                  className={`px-3.5 py-1.5 rounded-full font-title text-[11px] tracking-[1px] cursor-pointer ${
-                    selectedTopic === topic
-                      ? 'bg-[#923C45] text-white border-0'
-                      : 'bg-white text-[#923C45] border border-[#F7C8D3]'
-                  }`}
-                >
-                  {topic}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredStories.map((story) => (
-              <StoryCard
-                key={story.id}
-                story={story}
-                onToggleLike={onToggleLike}
-                onToggleSave={onToggleSave}
-                onReadStory={setReadingStory}
-              />
-            ))}
-          </div>
-        </>
-      )}
-
-      {subView === 'library' && (
-        <div className="space-y-4">
-          <div className="flex gap-2">
-            {['Current Reads', 'Archive', 'Reading List'].map((lt) => (
-              <button
-                key={lt}
-                type="button"
-                onClick={() => setLibraryTab(lt)}
-                className={`px-4 py-1.5 rounded-full font-title text-xs tracking-[1px] cursor-pointer ${
-                  libraryTab === lt
-                    ? 'bg-[#A8B58A] text-white border-0'
-                    : 'bg-white text-[#4A2529] border border-[#F7C8D3]'
-                }`}
+    <div className="stories-wrapper px-4">
+      {/* MAIN DASHBOARD PANEL (stories.html) */}
+      {screen === 'dashboard' && (
+        <div className="stories-panel shadow-sm flex flex-col justify-between">
+          <div>
+            {/* SEARCH BAR */}
+            <div className="bg-white rounded-full px-3 py-2 flex items-center mb-3 shadow-sm">
+              <span
+                className="rounded-full flex items-center justify-center mr-2 shrink-0"
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  border: '1.5px solid #F7C8D3',
+                  color: '#F7C8D3',
+                }}
               >
-                {lt}
-              </button>
-            ))}
-          </div>
-
-          {savedStories.length === 0 ? (
-            <p className="font-body text-sm text-[#B99A9E] bg-white p-8 rounded-3xl border border-[#F7C8D3] text-center">
-              No stories in {libraryTab} yet. Save a story from the Feed!
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {savedStories.map((story) => (
-                <StoryCard
-                  key={story.id}
-                  story={story}
-                  onToggleLike={onToggleLike}
-                  onToggleSave={onToggleSave}
-                  onReadStory={setReadingStory}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {subView === 'following' && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {[
-            { name: 'Selene Vance', genre: 'Mythology & Retellings', storiesCount: 12 },
-            { name: 'Clara Morales', genre: 'Student Reflections', storiesCount: 8 },
-            { name: 'Aria Chen', genre: 'Soft Poetry & Essays', storiesCount: 15 },
-          ].map((author) => (
-            <div
-              key={author.name}
-              className="bg-white rounded-3xl p-5 border-2 border-[#F7C8D3] text-center space-y-2"
-            >
-              <div className="w-12 h-12 rounded-full bg-[#FADCE3] text-[#923C45] font-title text-lg mx-auto flex items-center justify-center">
-                {author.name[0]}
-              </div>
-              <h3 className="font-title text-sm text-[#4A2529] m-0">{author.name}</h3>
-              <p className="font-body text-xs text-[#923C45] m-0">{author.genre}</p>
-              <span className="font-body text-[11px] text-[#B99A9E] block">
-                {author.storiesCount} published stories
+                <i className="bi bi-search" style={{ fontSize: '12px' }} />
               </span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {subView === 'write' && (
-        <div className="bg-white rounded-3xl p-6 border-2 border-[#F7C8D3] space-y-4">
-          {!isPreviewing ? (
-            <>
-              <h3 className="font-title text-sm tracking-[2px] text-[#923C45] uppercase m-0">
-                WRITE A NEW STORY
-              </h3>
               <input
                 type="text"
-                placeholder="Story Title..."
-                value={newTitle}
-                onChange={(e) => setNewTitle(e.target.value)}
-                className="auth-input w-full rounded-full box-border"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="SEARCH STORIES"
+                className="w-full border-0 text-center p-0 font-title bg-transparent focus:outline-none"
+                style={{ fontSize: '10px', letterSpacing: '3px', color: '#923C45' }}
               />
-              <select
-                value={newTopic}
-                onChange={(e) => setNewTopic(e.target.value)}
-                className="auth-input rounded-full text-xs"
-              >
-                {TOPICS.filter((t) => t !== 'All').map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-              <textarea
-                rows={7}
-                placeholder="Pour your story onto the page..."
-                value={newBody}
-                onChange={(e) => setNewBody(e.target.value)}
-                className="auth-input w-full rounded-3xl box-border"
-              />
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="font-body text-xs text-[#4A2529] flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={postAnonymously}
-                    onChange={(e) => setPostAnonymously(e.target.checked)}
-                  />
-                  Publish anonymously
-                </label>
-
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsPreviewing(true)}
-                    className="btn-hs-outline rounded-full cursor-pointer"
-                  >
-                    PREVIEW STORY
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handlePublish}
-                    className="btn-hs-primary rounded-full cursor-pointer"
-                  >
-                    PUBLISH
-                  </button>
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="space-y-4">
-              <span className="font-title text-[10px] tracking-[2px] text-[#A8B58A] uppercase">
-                STORY PREVIEW
-              </span>
-              <h3 className="font-tan text-2xl text-[#923C45] m-0">
-                {newTitle || 'Untitled Story'}
-              </h3>
-              <p className="font-body text-xs text-[#B99A9E]">
-                By {postAnonymously ? 'Anonymous' : 'Hannah'} · {newTopic}
-              </p>
-              <p className="font-body text-sm text-[#4A2529] whitespace-pre-line leading-relaxed bg-[#FAF4EC] p-5 rounded-2xl">
-                {newBody || 'Your story body will appear here...'}
-              </p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsPreviewing(false)}
-                  className="btn-hs-outline rounded-full cursor-pointer"
-                >
-                  BACK TO EDIT
-                </button>
-                <button
-                  type="button"
-                  onClick={handlePublish}
-                  className="btn-hs-primary rounded-full cursor-pointer"
-                >
-                  PUBLISH NOW
-                </button>
-              </div>
             </div>
+
+            {/* CATEGORY PILLS */}
+            <div
+              className="flex justify-between gap-1 pb-3 mb-3"
+              style={{ borderBottom: '1.5px solid #F7C8D3' }}
+            >
+              {STORY_TABS.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`cat-pill-white cursor-pointer ${
+                    activeCategory === cat ? 'active' : ''
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            {/* TRENDING STORIES HEADER */}
+            <div
+              className="font-title mb-3"
+              style={{ fontSize: '10.5px', letterSpacing: '3px', color: '#B46A72' }}
+            >
+              TRENDING STORIES
+            </div>
+
+            {/* NUMBERED TRENDING STORIES LIST */}
+            {filteredStories.map((story, idx) => (
+              <div
+                key={story.id}
+                className="flex items-start justify-between gap-2 mb-4"
+              >
+                <div className="flex gap-2">
+                  <span className="story-number">{idx + 1}</span>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span
+                        className="rounded-full inline-block shrink-0"
+                        style={{
+                          width: '22px',
+                          height: '22px',
+                          background: 'linear-gradient(#bfe6ff, #8ab946)',
+                        }}
+                      />
+                      <span className="font-mont text-[10px] font-medium text-[#222]">
+                        {story.author}
+                      </span>
+                      <span className="font-mont text-[9px] text-[#555]">
+                        {story.timeAgo || '19h'}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => openReader(story)}
+                      className="text-left bg-transparent border-0 p-0 block font-title mb-2 cursor-pointer"
+                      style={{
+                        fontSize: '10px',
+                        lineHeight: 1.4,
+                        color: '#B46A72',
+                        letterSpacing: '1px',
+                      }}
+                    >
+                      {story.title}
+                    </button>
+
+                    <div className="flex justify-between items-center">
+                      <div
+                        className="flex gap-2.5"
+                        style={{ color: '#B46A72', fontSize: '13px' }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onToggleSave(story.id)}
+                          className="bg-transparent border-0 p-0 cursor-pointer"
+                          style={{ color: '#B46A72' }}
+                        >
+                          <i className={story.saved ? 'bi bi-bookmark-fill' : 'bi bi-bookmark'} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onToggleLike(story.id)}
+                          className="bg-transparent border-0 p-0 cursor-pointer"
+                          style={{ color: '#B46A72' }}
+                        >
+                          <i className={story.liked ? 'bi bi-heart-fill' : 'bi bi-heart'} />
+                        </button>
+                      </div>
+                      <i
+                        className="bi bi-three-dots-vertical"
+                        style={{ color: '#B46A72', fontSize: '13px' }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => openReader(story)}
+                  className="bg-transparent border-0 p-0 cursor-pointer shrink-0"
+                >
+                  <img src={story.image} alt={story.title} className="story-thumb" />
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* 3 BOTTOM CIRCLE BUTTONS (Following, Library, Write) */}
+          <div className="flex justify-around items-center pt-2">
+            <button
+              type="button"
+              onClick={() => setScreen('following')}
+              className="story-circle-btn cursor-pointer"
+              title="Following Authors"
+            >
+              <i className="bi bi-people-fill" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setScreen('library')}
+              className="story-circle-btn cursor-pointer"
+              title="Saved Stories Library"
+            >
+              <i className="bi bi-book-half" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setScreen('write')}
+              className="story-circle-btn cursor-pointer"
+              title="Write a Story"
+            >
+              <i className="bi bi-pencil-square" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ARTICLE READER VIEW (#screen-reader from stories.html) */}
+      {screen === 'reader' && selectedStory && (
+        <div>
+          <div className="mb-2">
+            <button
+              type="button"
+              onClick={() => setScreen('dashboard')}
+              className="rounded-full p-0 flex items-center justify-center border-0 cursor-pointer text-xs font-bold"
+              style={{
+                width: '28px',
+                height: '28px',
+                backgroundColor: '#B46A72',
+                color: 'white',
+              }}
+            >
+              {"<"}
+            </button>
+          </div>
+
+          <div className="stories-panel shadow-sm">
+            <h4
+              className="font-title mb-3"
+              style={{
+                fontSize: '13px',
+                lineHeight: 1.5,
+                color: '#B46A72',
+                letterSpacing: '1.5px',
+              }}
+            >
+              {selectedStory.title}
+            </h4>
+
+            <div className="flex items-center gap-3 mb-3">
+              <div className="flex items-center gap-2">
+                <span
+                  className="rounded-full inline-block"
+                  style={{
+                    width: '24px',
+                    height: '24px',
+                    background: 'linear-gradient(#bfe6ff, #8ab946)',
+                  }}
+                />
+                <span className="font-mont text-[10px] font-medium">
+                  {selectedStory.author}
+                </span>
+              </div>
+              <span className="font-mont text-[10px]">
+                {selectedStory.readTime}
+              </span>
+            </div>
+
+            <img
+              src={selectedStory.image}
+              alt={selectedStory.title}
+              className="w-full mb-3"
+              style={{ height: '200px', objectFit: 'cover' }}
+            />
+
+            <div className="font-mont text-[10.5px] leading-relaxed text-[#222] whitespace-pre-line">
+              {selectedStory.content}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* FOLLOWING AUTHORS VIEW */}
+      {screen === 'following' && (
+        <div className="stories-panel shadow-sm space-y-3">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setScreen('dashboard')}
+              className="rounded-full w-7 h-7 border-0 text-white font-bold cursor-pointer"
+              style={{ backgroundColor: '#B46A72' }}
+            >
+              {"<"}
+            </button>
+            <span className="font-title text-xs tracking-[2px] text-[#923C45]">
+              FOLLOWING AUTHORS
+            </span>
+            <span className="w-7" />
+          </div>
+
+          {['Flare Hennessy', 'Ali Hazewood', 'Abby Jimenez'].map((author) => (
+            <div
+              key={author}
+              className="bg-white p-3 rounded-2xl flex items-center justify-between"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="avatar-sky" />
+                <span className="font-mont text-xs font-semibold text-[#222]">{author}</span>
+              </div>
+              <span
+                className="font-title text-[8px] px-3 py-1 rounded-full text-white"
+                style={{ backgroundColor: '#A8B58A' }}
+              >
+                FOLLOWING
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* LIBRARY (SAVED STORIES) VIEW */}
+      {screen === 'library' && (
+        <div className="stories-panel shadow-sm space-y-3">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setScreen('dashboard')}
+              className="rounded-full w-7 h-7 border-0 text-white font-bold cursor-pointer"
+              style={{ backgroundColor: '#B46A72' }}
+            >
+              {"<"}
+            </button>
+            <span className="font-title text-xs tracking-[2px] text-[#923C45]">
+              SAVED LIBRARY
+            </span>
+            <span className="w-7" />
+          </div>
+
+          {stories.filter((s) => s.saved).length === 0 ? (
+            <p className="font-mont text-xs text-center text-[#666] py-8">
+              Bookmark a story from Trending Stories to save it here!
+            </p>
+          ) : (
+            stories
+              .filter((s) => s.saved)
+              .map((story) => (
+                <div
+                  key={story.id}
+                  onClick={() => openReader(story)}
+                  className="bg-white p-3 rounded-2xl flex items-center justify-between gap-2 cursor-pointer"
+                >
+                  <div>
+                    <div className="font-title text-[10px] text-[#B46A72]">{story.title}</div>
+                    <div className="font-mont text-[9px] text-[#666] mt-1">{story.author}</div>
+                  </div>
+                  <img src={story.image} alt="" className="w-16 h-12 object-cover rounded" />
+                </div>
+              ))
           )}
         </div>
       )}
 
-      {readingStory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            onClick={() => setReadingStory(null)}
-            className="fixed inset-0 bg-[#4A2529]/35"
-          />
-          <div className="relative z-10 w-full max-w-xl bg-[#F5EFE4] rounded-3xl p-6 border-2 border-[#B46A72] max-h-[85vh] overflow-y-auto space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="font-title text-[10px] tracking-[2px] px-3 py-0.5 rounded-full bg-[#FADCE3] text-[#923C45]">
-                {readingStory.topic}
-              </span>
-              <button
-                type="button"
-                onClick={() => setReadingStory(null)}
-                className="bg-transparent border-0 text-[#4A2529] cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-            <h3 className="font-tan text-2xl text-[#923C45] m-0">
-              {readingStory.title}
-            </h3>
-            <p className="font-body text-xs text-[#B99A9E]">
-              By {readingStory.author} · {readingStory.readTime}
-            </p>
-            <p className="font-body text-sm text-[#4A2529] leading-relaxed whitespace-pre-line">
-              {readingStory.content}
-            </p>
+      {/* WRITE A STORY VIEW */}
+      {screen === 'write' && (
+        <form onSubmit={handlePublish} className="stories-panel shadow-sm space-y-3">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setScreen('dashboard')}
+              className="rounded-full w-7 h-7 border-0 text-white font-bold cursor-pointer"
+              style={{ backgroundColor: '#B46A72' }}
+            >
+              {"<"}
+            </button>
+            <span className="font-title text-xs tracking-[2px] text-[#923C45]">
+              WRITE A STORY
+            </span>
+            <span className="w-7" />
           </div>
-        </div>
+
+          <input
+            type="text"
+            value={newTitle}
+            onChange={(e) => setNewTitle(e.target.value)}
+            placeholder="Story Headline..."
+            className="auth-input w-full rounded-full box-border text-xs"
+          />
+          <select
+            value={newTopic}
+            onChange={(e) => setNewTopic(e.target.value)}
+            className="auth-input w-full rounded-full text-xs"
+          >
+            {STORY_TABS.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+          <textarea
+            rows={7}
+            value={newBody}
+            onChange={(e) => setNewBody(e.target.value)}
+            placeholder="Write your chapter..."
+            className="auth-input w-full rounded-3xl box-border text-xs"
+          />
+          <button
+            type="submit"
+            className="btn-hs-primary w-full rounded-full cursor-pointer"
+          >
+            PUBLISH STORY
+          </button>
+        </form>
       )}
-    </section>
+    </div>
   );
 }
 
